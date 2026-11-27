@@ -1,0 +1,43 @@
+# Перевірка діалогу Orca → Settings → Appearance → Language → More languages… (2026-11-26)
+# Пакет встановлено з теки репозиторію (orca plugin install .); мову ще не вибрано.
+# Було (26.11 22:25): «499 button (disabled) українська Ukrainian · 46% translated Incomplete».
+# Стало: рядок без відсотка й без «Incomplete», кнопка не disabled (Orca ховає відсоток, коли пакет придатний).
+# node bin/validate.mjs: Покриття за формулою Orca: 100% (978 з 978 рядків англійського каталогу app.asar/out/main/chunks/en-CcnXf_tz.js; Orca дає вибрати від 80%, мета 95%)
+# Команда: orca computer get-app-state --app Orca
+
+App=com.stablyai.orca (pid 53743)
+Window: "Orca", App: Orca.
+
+0 standard window Orca
+	1 container Orca
+		2 Вміст HTML Orca
+			3 container
+				147 container Notifications alt+T
+				474 container Display language
+					475 heading Display language
+					476 text Built-in languages and community translations. Untranslated text stays in English.
+					477 text field (settable) Search languages
+					478 container
+						479 content list
+							480 button українська Ukrainian · your device
+						481 container Built in
+							482 heading Built in
+							483 content list
+								484 button (disabled) System English Current
+								485 button English
+								486 button 中文（简体） Chinese
+								487 button 繁體中文（台灣） Traditional Chinese
+								488 button 한국어 Korean
+								489 button 日本語 Japanese
+								490 button Español Spanish
+								491 button Français French
+								492 button Português (Brasil) Portuguese
+								493 button Русский Russian
+								494 button Türkçe Turkish
+								495 button Deutsch German
+					496 button Request a language
+					497 button Browse in Plugins
+					498 button Done
+					499 button Close
+
+The focused UI element is 480 button українська Ukrainian · your device.
