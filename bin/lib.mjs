@@ -15,7 +15,8 @@ export const P = {
   progress: path.join(ROOT, '.work', 'progress.json'),
 };
 export const ORCA_APP = process.env.ORCA_APP || '/Applications/Orca.app';
-const RES = () => path.join(ORCA_APP, 'Contents/Resources');
+// ORCA_RES — тека resources напряму (Linux-збірка Orca, розпакована з .deb: <тека>/opt/Orca/resources).
+const RES = () => process.env.ORCA_RES || path.join(ORCA_APP, 'Contents/Resources');
 const ASSETS = () => path.join(RES(), 'app.asar.unpacked/out/renderer/assets');
 
 // Код Orca, яким вона сама перевіряє мовні пакети (CommonJS у app.asar.unpacked/out/shared):
@@ -101,6 +102,8 @@ export const readJson = (f, d) => (fs.existsSync(f) ? JSON.parse(fs.readFileSync
 export const writeJson = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n'); };
 
 export function orcaVersion() {
+  if (process.env.ORCA_VERSION) return process.env.ORCA_VERSION;
+  try { const pkg = JSON.parse(readAsarDir('').read('package.json')); if (pkg.version) return pkg.version; } catch { /* нема в архіві */ }
   try { return execFileSync('defaults', ['read', path.join(ORCA_APP, 'Contents/Info.plist'), 'CFBundleShortVersionString']).toString().trim(); }
   catch { return 'unknown'; }
 }
@@ -195,12 +198,23 @@ export function orcaPolicyProblem(key, uk) {
   return policy.pluginTranslationStringProblem(key, uk, enLookup);
 }
 
+// Словник: заборонені варіанти термінів (glossary.json → avoid: {"погане слово": "як треба"}).
+// Шукаємо за початком слова без урахування регістру: «підказк» ловить «підказка», «підказки».
+let avoidList;
+export function glossaryProblem(uk) {
+  avoidList ??= Object.entries(readJson(P.glossary, {}).avoid || {}).map(([bad, good]) => ({ re: new RegExp(`(^|[^\\p{L}])${bad.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`, 'iu'), bad, good }));
+  const hit = avoidList.find((a) => a.re.test(String(uk)));
+  return hit ? `словник: «${hit.bad}» → ${hit.good}` : null;
+}
+
 // Еталон — англійський текст; якщо в ru інший набір (форми множини, ключі без en) — годиться будь-який з двох.
 export function checkPair(key, en, ru, uk) {
   const errs = [];
   const src = en ?? ru;
   if (typeof uk !== 'string' || !uk.trim()) { if (String(src ?? '').trim()) errs.push('порожній'); return errs; }
   if (RUSSIAN.test(uk)) errs.push('російські літери');
+  const gl = glossaryProblem(uk);
+  if (gl) errs.push(gl);
   // Рядок, що дослівно як англійський (шлях до файлу, команда), Orca може відкинути — на екрані те саме.
   const pol = uk === en ? null : orcaPolicyProblem(key, uk);
   if (pol) errs.push(`правило Orca: ${pol}`);

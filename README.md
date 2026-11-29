@@ -2,7 +2,7 @@
 
 **Автор: Олег Оліяр ([@olegoliyar-cmd](https://github.com/olegoliyar-cmd)).** Ліцензія MIT.
 
-Повний переклад інтерфейсу [Orca](https://github.com/stablyai/orca) українською: Orca 1.4.278, 21 785 ключів, покриття за формулою Orca 100 %.
+Повний переклад інтерфейсу [Orca](https://github.com/stablyai/orca) українською. Пакет оновлюється сам після кожного релізу Orca: версія пакета = версія Orca, під яку він перекладений (див. `orca-plugin.json`). Терміни тримає словник [`GLOSSARY.md`](GLOSSARY.md).
 
 ## Встановити
 
@@ -14,8 +14,15 @@ orca plugin install https://github.com/olegoliyar-cmd/orca-ukrainian
 
 ## English
 
-Ukrainian (uk) UI language pack for Orca 1.4.278: 21,785 keys, 100 % coverage by Orca's own formula, data-only plugin (runs no code).
+Ukrainian (uk) UI language pack for Orca, data-only plugin (runs no code). Updated automatically after every Orca release (pack version = Orca version); terminology is fixed in [`GLOSSARY.md`](GLOSSARY.md) and enforced by `bin/validate.mjs`. Contributions: see [`CONTRIBUTING.md`](CONTRIBUTING.md).
 Author: Oleh Oliyar. Install: `orca plugin install https://github.com/olegoliyar-cmd/orca-ukrainian`.
+
+## Автоматичне оновлення
+
+Щоночі сервер перевіряє останній реліз Orca. Якщо вийшла нова версія, `bin/nightly.sh` розпаковує з Linux-збірки лише файли з рядками,
+перекладає тільки нові й змінені рядки за словником, проганяє `bin/validate.mjs` і викладає коміт з тегом `v<версія Orca>`.
+Каталог Orca підхоплює новий тег сам, а встановлений пакет оновлюється командою `orca plugin update olegoliyar-cmd.oliyar-uk`.
+Тег версії ніколи не переставляється. Велике оновлення (понад 6 000 рядків) і повторна помилка перевірки чекають людини.
 
 ## Як це влаштовано
 

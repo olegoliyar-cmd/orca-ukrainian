@@ -7,6 +7,7 @@
 //   node bin/update.mjs --dry        лише показати, що змінилось
 //   node bin/update.mjs --snapshot   лише записати знімок поточної Orca (після повного перекладу)
 //   node bin/update.mjs --no-install не перевстановлювати
+//   node bin/update.mjs --no-orca    без CLI orca (сервер: Orca не встановлена, рядки з розпакованого .deb через ORCA_RES)
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -52,8 +53,8 @@ const manifest = readJson(path.join(ROOT, 'orca-plugin.json'));
 manifest.version = /^\d+\.\d+\.\d+$/.test(ver) ? ver : manifest.version;
 manifest.description = `Інтерфейс Orca українською: повний переклад рядків Orca ${ver} (${src.keys.length.toLocaleString('uk-UA')} ${{ one: 'ключ', few: 'ключі' }[new Intl.PluralRules('uk').select(src.keys.length)] ?? 'ключів'}).`;
 writeJson(path.join(ROOT, 'orca-plugin.json'), manifest);
-if (run('orca', ['plugin', 'validate', '.', '--json']) !== 0) process.exit(1);
-if (!has('--no-install')) {
+if (!has('--no-orca') && run('orca', ['plugin', 'validate', '.', '--json']) !== 0) process.exit(1);
+if (!has('--no-install') && !has('--no-orca')) {
   // install з теки перезаписує вже встановлений пакет (і запамʼятовує цю теку як джерело).
   if (run('orca', ['plugin', 'install', '.', '--json']) !== 0) process.exit(1);
 }
