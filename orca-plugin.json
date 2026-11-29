@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "oliyar-uk",
   "name": "Українська",
-  "version": "1.4.278",
-  "description": "Інтерфейс Orca українською: повний переклад рядків Orca 1.4.278 (21 785 ключів, покриття за формулою Orca 100 %). Автор: Олег Оліяр (github.com/olegoliyar-cmd).",
+  "version": "1.4.282",
+  "description": "Інтерфейс Orca українською: повний переклад рядків Orca 1.4.282 (26 125 ключів).",
   "engines": {
     "orca": ">=1.4.246"
   },
