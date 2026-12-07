@@ -123,6 +123,9 @@ function extractEnFromBundle(t, name) {
 export const EN_CATALOG_DIR = 'out/main/chunks';
 export function loadEnCatalog() {
   const dir = readAsarDir(EN_CATALOG_DIR);
+  // Orca 1.4.294+: каталог окремим JSON (chunks/en-*.json).
+  const json = dir.names.find((n) => /^en-[\w-]+\.json$/.test(n));
+  if (json) return { file: `app.asar/${EN_CATALOG_DIR}/${json}`, catalog: JSON.parse(dir.read(json)) };
   const file = dir.names.find((n) => /^en-[\w-]+\.js$/.test(n));
   if (!file) {
     const misc = dir.names.find((n) => /^main-lazy-misc-[\w-]+\.js$/.test(n));
