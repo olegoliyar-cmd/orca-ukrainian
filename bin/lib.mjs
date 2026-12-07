@@ -26,10 +26,34 @@ export function orcaShared() {
   if (orcaMods) return orcaMods;
   const req = createRequire(path.join(RES(), 'app.asar.unpacked/out/shared/index.js'));
   orcaMods = {
-    coverage: req('./plugins/languages/plugin-language-pack-coverage.js'),
     artifact: req('./plugins/artifacts/plugin-language-pack-artifact.js'),
     policy: req('./plugins/languages/plugin-translation-string-policy.js'),
   };
+  try { orcaMods.coverage = req('./plugins/languages/plugin-language-pack-coverage.js'); }
+  catch {
+    // З Orca 1.4.284 модуль покриття вшито в main/chunks/main-lazy-plugins-*.js (без Electron не завантажується).
+    // Та сама формула, що там (s0/c0): непорожні рядки, крім захищених; floor(частка × 100).
+    const isProtected = orcaMods.artifact.isProtectedPluginTranslationPath;
+    const walk = (o, p, out) => {
+      for (const [k, v] of Object.entries(o)) {
+        const kk = p ? `${p}.${k}` : k;
+        if (typeof v === 'string') { if (v.length > 0 && !isProtected(kk)) out.add(kk); }
+        else if (v && typeof v === 'object' && !Array.isArray(v)) walk(v, kk, out);
+      }
+      return out;
+    };
+    const translatableCatalogPaths = (c) => walk(c, '', new Set());
+    orcaMods.coverage = {
+      PLUGIN_LANGUAGE_PACK_MIN_COVERAGE: 80,
+      translatableCatalogPaths,
+      pluginLanguagePackCoverage: (c, english) => {
+        if (english.size === 0) return 0;
+        let n = 0;
+        for (const k of translatableCatalogPaths(c)) if (english.has(k)) n++;
+        return Math.floor((n / english.size) * 100);
+      },
+    };
+  }
   return orcaMods;
 }
 
@@ -50,12 +74,61 @@ function readAsarDir(rel) {
   } finally { /* дескриптор потрібен read(); закриє процес */ }
 }
 
+// З Orca 1.4.284 каталоги всіх мов лежать разом у main-lazy-misc-*.js: X=e.r({accounts:()=>…,default:()=>D,…}),
+// D={menu:jY,auto:NY,…}, частини — об'єктні літерали або JSON.parse(`…`). Беремо той, де menu.settings === "Settings".
+function exprEnd(t, i) {
+  let d = 0;
+  for (; i < t.length; i++) {
+    const c = t[i];
+    if (c === '"' || c === "'" || c === '`') {
+      for (i++; i < t.length && t[i] !== c; i++) {
+        if (t[i] === '\\') i++;
+        else if (c === '`' && t[i] === '$' && t[i + 1] === '{') {
+          let dd = 1; i += 2;
+          for (; dd && i < t.length; i++) { if (t[i] === '{') dd++; else if (t[i] === '}') dd--; }
+          i--;
+        }
+      }
+      continue;
+    }
+    if ('([{'.includes(c)) d++;
+    else if (')]}'.includes(c)) { if (!d) return i; d--; }
+    else if (!d && (c === ',' || c === ';')) return i;
+  }
+  return i;
+}
+const esc = (n) => n.replace(/\$/g, '\\$');
+function extractEnFromBundle(t, name) {
+  const build = (def) => {
+    const ds = t.search(new RegExp(`[,;\\s]${esc(def)}=\\{`)) + 1;
+    if (ds <= 0) throw new Error(`${def} не знайдено`);
+    const body = t.slice(ds + def.length + 1, exprEnd(t, ds + def.length + 1));
+    let code = '';
+    for (const [, p] of body.matchAll(/:([A-Za-z_$][\w$]*)/g)) {
+      const s = t.search(new RegExp(`[,;\\s]${esc(p)}=(?:\\{|JSON\\.parse\\()`)) + 1;
+      if (s <= 0) throw new Error(`частину ${p} не знайдено`);
+      code += `const ${t.slice(s, exprEnd(t, s))};\n`;
+    }
+    return new Function(`${code}return ${body}`)();
+  };
+  for (const x of t.matchAll(/[,;\s][A-Za-z_$][\w$]*=e\.r\(\{accounts:\(\)=>/g)) {
+    const def = t.slice(x.index, x.index + 1500).match(/default:\(\)=>([A-Za-z_$][\w$]*)/)?.[1];
+    if (!def) continue;
+    try { const c = build(def); if (c?.menu?.settings === 'Settings') return c; } catch { /* інша мова або інша будова */ }
+  }
+  throw new Error(`${name}: англійський каталог не знайдено (будова пакета Orca змінилась)`);
+}
+
 // Англійський каталог, з яким Orca рахує покриття пакета: main/index.js → require("./chunks/en-*.js").default.
 export const EN_CATALOG_DIR = 'out/main/chunks';
 export function loadEnCatalog() {
   const dir = readAsarDir(EN_CATALOG_DIR);
   const file = dir.names.find((n) => /^en-[\w-]+\.js$/.test(n));
-  if (!file) throw new Error(`en-*.js не знайдено в app.asar/${EN_CATALOG_DIR}`);
+  if (!file) {
+    const misc = dir.names.find((n) => /^main-lazy-misc-[\w-]+\.js$/.test(n));
+    if (!misc) throw new Error(`англійський каталог не знайдено в app.asar/${EN_CATALOG_DIR}: нема ні en-*.js, ні main-lazy-misc-*.js`);
+    return { file: `app.asar/${EN_CATALOG_DIR}/${misc}`, catalog: extractEnFromBundle(dir.read(misc), misc) };
+  }
   const mod = { exports: {} };
   new Function('require', 'exports', 'module', dir.read(file))(() => ({}), mod.exports, mod);
   if (!mod.exports.default || typeof mod.exports.default !== 'object') throw new Error(`${file}: нема default-каталогу`);
@@ -120,9 +193,9 @@ export function loadRu() {
 export function loadEnRaw(ruKeys) {
   const dir = ASSETS();
   const files = fs.readdirSync(dir);
-  const i18n = fs.readFileSync(path.join(dir, files.find((n) => /^i18n-.*\.js$/.test(n))), 'utf8');
+  const i18n = fs.readFileSync(path.join(dir, (files.find((n) => /^i18n-.*\.js$/.test(n)) ?? files.find((n) => n.endsWith('.js') && fs.readFileSync(path.join(dir, n), 'utf8').includes('englishResources:')))), 'utf8');
   const name = i18n.match(/englishResources:([A-Za-z_$][\w$]*)/)?.[1];
-  if (!name) throw new Error('englishResources не знайдено в i18n-*.js');
+  if (!name) throw new Error('englishResources не знайдено в рядках рендерера (i18n-*.js або client-*.js)');
   const start = i18n.search(new RegExp(`[,;\\s]${name.replace('$', '\\$')}=\\{`)) + name.length + 2;
   const end = i18n.indexOf('=new URL(`', start);
   const literalEnd = i18n.lastIndexOf(',', end);

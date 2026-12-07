@@ -46,7 +46,7 @@ if (( ADDED + CHANGED > MAX_KEYS )) && [[ " $* " != *" --big "* ]]; then
 fi
 
 if ! node bin/update.mjs --no-orca > "$STATE/update.log" 2>&1; then
-  status failed "$V" "$ADDED" "$CHANGED" "переклад або перевірка не пройшли: $(tail -3 "$STATE/update.log" | tr '\n' ' ' | cut -c1-300)"; exit 1
+  status failed "$V" "$ADDED" "$CHANGED" "переклад або перевірка не пройшли: $(grep -E '^(Error|[A-Za-z]*Error)[: ]|не знайдено|не пройш' "$STATE/update.log" | head -2 | tr '\n' ' ' | cut -c1-300)"; exit 1
 fi
 node bin/glossary-md.mjs
 git add -A uk.json source orca-plugin.json GLOSSARY.md
