@@ -404,7 +404,6 @@
     "googleCookieClear": {
       "signInKeyword": "вхід",
       "unavailable": "Недоступно для цього профілю на вибраному хості.",
-      "explanation": "Google прив’язує вхід до браузера, у якому його виконано, тому Orca не імпортує файли cookie Google з інших браузерів. Якщо Google застряг на неправильному обліковому записі або постійно виконує вихід, очистьте файли cookie Google в активному профілі, а потім знову увійдіть у Google в Orca. На інших сайтах ви залишитеся в системі.",
       "action": "Очистити файли cookie Google…",
       "confirmTitle": "Очистити файли cookie Google у {{profile}}?",
       "confirmDescription": "Ви вийдете з Google у браузері Orca для цього профілю. На інших сайтах ви залишитеся в системі.",
@@ -414,7 +413,8 @@
       "empty": "У {{profile}} немає файлів cookie Google для очищення.",
       "remaining": "Деякі файли cookie Google не вдалося видалити з {{profile}}. Спробуйте ще раз.",
       "unverified": "Не вдалося перевірити файли cookie Google у {{profile}}. Спробуйте ще раз.",
-      "fe3f6e1721": "Файли cookie Google"
+      "fe3f6e1721": "Файли cookie Google",
+      "explanationUpdated": "Orca імпортує сеансові cookie Google і пропускає cookie цілісності, прив’язані до пристрою. Якщо Google застряг на неправильному обліковому записі або постійно виконує вихід, очистьте cookie Google в активному профілі та увійдіть знову. На інших сайтах ви залишитеся в обліковому записі."
     },
     "loadFailure": {
       "connectionNotSecure": "З’єднання не захищене",
@@ -866,7 +866,52 @@
       }
     },
     "import": {
-      "unavailableInWeb": "Імпорт даних браузера недоступний у вебклієнті."
+      "unavailableInWeb": "Імпорт даних браузера недоступний у вебклієнті.",
+      "menuItem": "Імпортувати дані браузера…",
+      "fileImported": "Імпортовано cookie з файлу: {{count}}.",
+      "category": {
+        "passwords": "Збережені паролі",
+        "cookies": "Cookie",
+        "history": "Історія перегляду",
+        "extensions": "Розширення"
+      },
+      "completeTitle": "Імпорт завершено",
+      "retry": "Спробувати ще раз",
+      "done": "Готово",
+      "title": "Імпорт із вашого браузера",
+      "subtitle": "Виберіть дані для перенесення у вбудований браузер",
+      "fromLabel": "Звідки",
+      "closeBrowserHint": "Перед імпортом повністю закрийте {{browser}}",
+      "sshDestinationHint": "Cookie імпортуються в {{host}}; паролі, історія та розширення зберігаються на цьому пристрої.",
+      "noBrowsers": "Підтримуваних браузерів на цьому пристрої не знайдено.",
+      "detectingBrowsers": "Пошук установлених браузерів…",
+      "chromiumOnly": "Лише браузери на основі Chromium",
+      "fromFile": "Файл cookie…",
+      "cancel": "Скасувати",
+      "importing": "Імпорт…",
+      "submit": "Імпортувати",
+      "result": {
+        "passwordsCount": "Додано паролів: {{count}}",
+        "cookiesCount": "Імпортовано cookie: {{count}}",
+        "historyCount": "Імпортовано сторінок: {{count}}",
+        "extensionsCount": "Установлено: {{count}}",
+        "extensionsAlready": "Уже встановлено: {{count}}"
+      },
+      "cookieWarning": {
+        "undecryptable": "Не вдалося розшифрувати cookie: {{count}}. Спробуйте закрити браузер або імпортувати файл cookie.",
+        "partitionSkipped": "Cookie з нечитабельними розділами сайтів: {{count}}.",
+        "writeRejected": "Не вдалося записати cookie в сеанс: {{count}}."
+      },
+      "actionShort": "Імпортувати",
+      "completeSubtitle": "Підсумок для {{browser}}",
+      "completeSubtitleGeneric": "Перегляньте результати імпорту нижче",
+      "remoteCookiesOnlyHint": "Cookie імпортуються в {{host}}. Паролі, історія та розширення застосовуються лише до локальних профілів.",
+      "localProfilesOnly": "Лише локальні профілі",
+      "status": {
+        "success": "Імпортовано",
+        "warning": "Імпортовано з попередженнями",
+        "error": "Не вдалося"
+      }
     }
   },
   "editor": {
@@ -1395,7 +1440,8 @@
         "title": "Паролі",
         "description": "Дані для входу, збережені в браузері Orca: додавайте, імпортуйте, змінюйте й видаляйте їх.",
         "httpSuffix": " · http",
-        "deleteAllFailed": "Не вдалося видалити дані паролів"
+        "deleteAllFailed": "Не вдалося видалити дані паролів",
+        "importFromBrowser": "З іншого браузера…"
       },
       "memorySaver": {
         "unviewedForLabel": "Без перегляду протягом",
@@ -4113,7 +4159,12 @@
         "sshPlatformWithheld": "SSH-хост ще не повідомив свою операційну систему. Підключіться до нього та спробуйте ще раз.",
         "runtimePlatformWithheld": "Сервер Orca ще не повідомив свою операційну систему. Підключіться до нього знову та спробуйте ще раз.",
         "runtimePlatformUpdate": "Цей сервер Orca не повідомляє свою операційну систему. Оновіть сервер, щоб запускати на ньому агентів.",
-        "hostUnresolvedWithheld": "Orca поки не може визначити, якому хосту належить цей робочий простір."
+        "hostUnresolvedWithheld": "Orca поки не може визначити, якому хосту належить цей робочий простір.",
+        "relayedWslHostMachine": "комп’ютер, на якому він працює",
+        "relayedWslHostMachineOffline": "Orca на {{machine}} не підключено. Підключіться до нього знову й спробуйте ще раз.",
+        "relayedWslHostNeedsUpdate": "Оновіть Orca на цьому хості WSL на {{machine}}, щоб запускати на ньому агентів звідси.",
+        "relayedWslHostStopped": "Цей хост WSL зупинено. Запустіть його в Orca на {{machine}} і спробуйте ще раз.",
+        "relayedWslHostUnreachable": "{{machine}} зараз не може зв’язатися з цим хостом WSL. Якщо його зупинено, запустіть його в Orca на {{machine}} і спробуйте ще раз."
       },
       "fileOwnerRuntimeTarget": {
         "unresolved": "Не вдалося перевірити, якому хосту належить цей файл. Відкрийте файл знову та спробуйте ще раз."
@@ -6370,6 +6421,7 @@
             "terminalProcessLimit": "Система не може запустити ще один процес термінала. Закрийте непотрібні термінали або завершіть непотрібні процеси та спробуйте ще раз.",
             "hostTerminalCap": "На хості вже запущено максимальну дозволену в Orca кількість терміналів. Закрийте непотрібний термінал і спробуйте ще раз.",
             "copyErrorDetails": "Копіювати відомості про помилку",
+            "wslBridgeDistroMissing": "Файли цього проєкту містяться в цьому дистрибутиві. Якщо ви його видалили, перевстановіть або імпортуйте його чи приберіть проєкт в Orca.",
             "connectHost": "Підключити"
           },
           "TerminalProcessExitOverlay": {
@@ -6694,7 +6746,8 @@
             "cliTag": "(CLI)",
             "agentsLoading": "Завантаження агентів",
             "chatNotOnWindows": "У Windows чату поки немає",
-            "chatUpdateRequired": "Оновіть CLI для чату"
+            "chatUpdateRequired": "Оновіть CLI для чату",
+            "hostChecking": "Перевірка цього хоста…"
           },
           "RecentTabSwitcher": {
             "329638ff6f": "Перемкнути вкладку",
@@ -10502,12 +10555,6 @@
           "8e636cae25": "Профіль «{{value0}}» прибрано.",
           "796d846483": "Файли cookie не імпортовано",
           "c29648fe5b": "Активний",
-          "b4c167764d": "Імпортовано файли cookie ({{value0}}) з файлу в {{value1}}.",
-          "a3f8c2d1e0b4": "Імпортовано файли cookie ({{value0}}) з {{value1}} ({{value2}}) у {{value3}}.",
-          "b4e9d3f2a1c5": "Імпортовано файли cookie ({{value0}}) з {{value1}} у {{value2}}.",
-          "c5a273a809": "З {{value0}}",
-          "80bffd32bf": "Імпортувати файли cookie",
-          "bd7d68f138": "З файлу…",
           "removeProfile": "Прибрати профіль",
           "removeFailed": "Не вдалося прибрати профіль «{{value0}}»."
         },
@@ -10536,15 +10583,11 @@
           "af8c83ed61": "Імпортуйте файли cookie з Chrome, Edge чи інших браузерів, щоб агенти могли використовувати ваші входи.",
           "68ea76eb71": "Установіть навичку Browser Use, щоб агенти могли працювати з браузером Orca.",
           "96b91c6349": "Дозвольте агентам для програмування керувати цим браузером із вашими входами.",
-          "2ea4617e3a": "Імпортовано файли cookie ({{value0}}) з {{value1}}{{value2}}.",
           "2ccfc9cff8": "Імпортувати",
           "0462565413": "Імпортувати повторно",
-          "8f2675c2f3": "Імпортовано файли cookie ({{value0}}) з файлу.",
-          "5301857d88": "З {{value0}}",
           "finishSteps": "Дозвольте агентам для програмування керувати цим браузером із вашими входами. Виконайте кроки нижче.",
           "b3e79d1c51": "Імпортувати файли cookie браузера",
           "507fdae102": "Використання браузера агентами",
-          "4ab048c0b8": "З файлу…",
           "4451b3c0a6": "Установити навичку Browser Use"
         },
         "BrowserUseSkillStep": {
@@ -14384,7 +14427,9 @@
           "runtimeSessionWarning": "У поточному середовищі виконання продовжать працювати: {{value0}}. Перш ніж продовжити, дочекайтеся завершення завдань або перезапустіть термінали.",
           "pendingRuntimeChange": "Зміна середовища виконання очікує на застосування. Після застосування нова робота в проєкті використовуватиме вибране середовище.",
           "cancel": "Скасувати",
-          "applyRuntimeChange": "Застосувати зміну середовища"
+          "applyRuntimeChange": "Застосувати зміну середовища",
+          "distroMissingUnnamed": "Дистрибутив WSL цього проєкту не встановлено. Виберіть установлений дистрибутив або переключіть цей проєкт на Windows.",
+          "followsGlobalDefault": "Цей проєкт використовує типове значення з «Налаштування > Середовище виконання проєкту»."
         },
         "PrivacyDiagnosticsRows": {
           "5a7cbe069a": "Задано DO_NOT_TRACK=1 — створення та надсилання файлів діагностики вимкнено.",
@@ -15099,7 +15144,7 @@
           "rcLabel": "RC",
           "hourlyLabel": "Щогодинний",
           "adhocLabel": "Разовий",
-          "devChannelPlatforms": "macOS і Windows"
+          "devChannelPlatforms": "macOS, Windows і Linux"
         },
         "VoiceMicrophoneSetting": {
           "systemDefault": "Системний за замовчуванням",
@@ -20610,14 +20655,7 @@
           },
           "BrowserImportHintButton": {
             "05e675fe96": "Сховати підказку",
-            "77351d22f5": "Налаштування браузера",
-            "e0e125e074": "З файлу…",
-            "0c6d254eca": "З {{value0}}",
-            "244266c122": "Імпортувати…",
-            "e52a955e6f": "Це завжди можна знайти в розділі Налаштування > Браузер.",
-            "4f5ffaa6a1": "Імпортувати дані браузера",
-            "02e89014c5": "Імпортовано файлів cookie з {{value1}}{{value2}}: {{value0}}.",
-            "d40d584769": "Імпортовано файлів cookie з файлу: {{value0}}."
+            "4f5ffaa6a1": "Імпортувати дані браузера"
           },
           "BrowserMobileDriverOverlay": {
             "a6914ee43f": "Повернути керування",
@@ -22494,10 +22532,10 @@
         "stateStopped": "Зупинено",
         "resumingOne": "Відновлення {{name}}…",
         "failedOne": "Не вдалося відновити {{name}}",
-        "failedSome_one": "Не вдалося відновити {{count}} із {{total}}",
-        "failedSome_other": "Не вдалося відновити {{count}} із {{total}}",
-        "failedSome_few": "Не вдалося відновити {{count}} із {{total}}",
-        "failedSome_many": "Не вдалося відновити {{count}} із {{total}}",
+        "failedSome_one": "Не вдалося відновити: {{count}}/{{total}}",
+        "failedSome_other": "Не вдалося відновити: {{count}}/{{total}}",
+        "failedSome_few": "Не вдалося відновити: {{count}}/{{total}}",
+        "failedSome_many": "Не вдалося відновити: {{count}}/{{total}}",
         "resumedOne": "Відновлено {{name}}",
         "resumedMany_one": "Відновлено {{count}} агента",
         "resumedMany_other": "Відновлено {{count}} агента",
@@ -22510,7 +22548,19 @@
         "resumedCount_one": "Відновлено: {{count}}",
         "resumedCount_other": "Відновлено: {{count}}",
         "resumedCount_few": "Відновлено: {{count}}",
-        "resumedCount_many": "Відновлено: {{count}}"
+        "resumedCount_many": "Відновлено: {{count}}",
+        "groupNeedsYou_one": "Потребує вас · {{count}}",
+        "groupNeedsYou_few": "Потребують вас · {{count}}",
+        "groupNeedsYou_many": "Потребують вас · {{count}}",
+        "groupNeedsYou_other": "Потребують вас · {{count}}",
+        "groupResuming_one": "Відновлюється · {{count}}",
+        "groupResuming_few": "Відновлюються · {{count}}",
+        "groupResuming_many": "Відновлюються · {{count}}",
+        "groupResuming_other": "Відновлюються · {{count}}",
+        "groupStopped_one": "Зупинено · {{count}}",
+        "groupStopped_few": "Зупинено · {{count}}",
+        "groupStopped_many": "Зупинено · {{count}}",
+        "groupStopped_other": "Зупинено · {{count}}"
       },
       "RunTargetCombobox": {
         "noWslDistros": "Дистрибутиви WSL не знайдено",
@@ -24666,15 +24716,15 @@
         "signedIn": "Вхід виконано. Надішліть ще раз.",
         "notSent": "Не надіслано: вхід в {{agent}} не виконано.",
         "notSignedIn": "Вхід в {{agent}} не виконано.",
+        "notSignedInOnAccount": "Вхід у {{account}} для {{agent}} не виконано.",
+        "switchedAccountNotSignedIn": "Orca перемкнув цей чат на {{account}}, у якому не виконано вхід.",
         "opensAntigravitySettings": "Відкриває Налаштування → Облікові записи → Antigravity",
         "signIn": "Увійти",
         "signsInClaudeAccount": "Виконує вхід у цей обліковий запис Claude",
         "signsInCodexAccount": "Виконує вхід у цей обліковий запис Codex",
         "runsCommand": "Виконує {{command}} у терміналі",
         "thenSlashCommand": "Увійдіть, а потім введіть {{slashCommand}}.",
-        "signsInAgy": "Виконує вхід в agy через Google у вашому браузері",
-        "notSignedInOnAccount": "Вхід у {{account}} для {{agent}} не виконано.",
-        "switchedAccountNotSignedIn": "Orca перемкнув цей чат на {{account}}, у якому не виконано вхід."
+        "signsInAgy": "Виконує вхід в agy через Google у вашому браузері"
       },
       "antigravityAuth": {
         "chipLabel": "Спосіб входу в Antigravity: {{method}}. Змінити",
@@ -25224,7 +25274,7 @@
           "noSizes": "Розміри робочих просторів ще не виміряно.",
           "noSizesDescription": "Розміри з’являться після вимірювання використання диска.",
           "measureSizesTitle": "Сканувати розміри робочих просторів",
-          "searchPlaceholder": "Пошук за назвою, репозиторієм, гілкою, шляхом, хостом",
+          "searchPlaceholder": "Фільтр за назвою, репозиторієм, хостом…",
           "searchLabel": "Шукати робочі простори",
           "filters": "Фільтри",
           "showingCount": "Показано {{value0}} з {{value1}}",
@@ -25410,7 +25460,11 @@
           "stopIgnoring": "Припинити ігнорувати",
           "stopIgnoringNamed": "Припинити ігнорувати {{value0}}",
           "sortAscending": "за зростанням",
-          "sortDescending": "за спаданням"
+          "sortDescending": "за спаданням",
+          "gitNotCheckedOffline": "Не перевірено (хост офлайн)",
+          "sortedByOldestActivity": "Сортування за найдавнішою активністю",
+          "sortedByRecentActivity": "Сортування за останньою активністю",
+          "sortedBy": "Сортування: {{field}}"
         },
         "scan": {
           "progress": "Сканування робочих просторів ({{value0}}/{{value1}})",
@@ -25434,11 +25488,11 @@
           "pairedScanStreamClosed": "Потік сканування для очищення робочих просторів закрито"
         },
         "relativeTime": {
-          "never": "Ніколи",
           "justNow": "Щойно",
           "minutesAgo": "{{value0}} хв тому",
           "hoursAgo": "{{value0}} год тому",
-          "daysAgo": "{{value0}} дн. тому"
+          "daysAgo": "{{value0}} дн. тому",
+          "unknown": "Активність невідома"
         },
         "host": {
           "label": "Хост: {{value0}}",
@@ -25479,10 +25533,14 @@
           "title": "Перегляд робочих просторів",
           "refresh": "Оновити",
           "checking": "Перевірка змін",
-          "updatesAvailable": "Є оновлення. Оновити"
+          "updatesAvailable": "Є оновлення. Оновити",
+          "scannedJustNow": "Просканований щойно",
+          "scannedSecondsAgo": "Просканований {{count}} с тому",
+          "scannedMinutesAgo": "Просканований {{count}} хв тому",
+          "scannedHoursAgo": "Просканований {{count}} год тому",
+          "scannedWithSelections": "{{freshness}} · вибір збережено"
         },
         "row": {
-          "sizeLabel": "Розмір",
           "reviewLabel": "Рев’ю",
           "statusLabel": "Статус",
           "signalsLabel": "Сигнали",
@@ -25495,7 +25553,11 @@
           "uncommittedFiles_few": "{{count}} незакомічені файли",
           "uncommittedFiles_many": "{{count}} незакомічених файлів",
           "couldntCheck": "Не вдалося перевірити наявність змін",
-          "unreachableReconnectOnly": "Не вдається з’єднатися з {{host}}. Підключіться знову, щоб видалити."
+          "unreachableReconnectOnly": "Не вдається з’єднатися з {{host}}. Підключіться знову, щоб видалити.",
+          "lastActiveLabel": "Остання активність",
+          "activityUnknownShort": "Невідомо",
+          "lastActiveUnknownUnreachable": "Невідомо · Віддалений хост {{host}} недоступний",
+          "lastActiveUnknownGitError": "Невідомо · Стан Git недоступний"
         },
         "group": {
           "empty": "Тут немає робочих просторів.",
@@ -26033,9 +26095,6 @@
           "deleteDescription": "Видалення прибирає робочий простір і його папку.",
           "archive": "Архівувати",
           "delete": "Видалити",
-          "matchesCount": "Зараз відповідає робочих просторів: {{count}}",
-          "hideMatches": "Сховати",
-          "showMatches": "Показати",
           "merged": "Видаляти робочі простори після злиття pull request",
           "mergedDescription": "Pull request злито, і все з робочого простору в нього ввійшло.",
           "unchanged": "Видаляти незмінені робочі простори",
@@ -26050,14 +26109,33 @@
           "inactiveDescription_other": "Немає активності {{count}} дня.",
           "inactiveDescription_few": "Немає активності {{count}} дні.",
           "inactiveDescription_many": "Немає активності {{count}} днів.",
-          "matchesCount_one": "Зараз відповідає {{count}} робочий простір",
-          "matchesCount_other": "Зараз відповідає робочих просторів: {{count}}",
-          "matchesCount_few": "Зараз відповідають {{count}} робочі простори",
-          "matchesCount_many": "Зараз відповідає {{count}} робочих просторів",
           "checking": "Перевірка відповідних робочих просторів…",
           "checkFailed": "Не вдалося перевірити, які робочі простори відповідають.",
           "botWorkspaces": "Видаляти завершені робочі простори ботів",
-          "botWorkspacesDescription": "Видаляються, коли бот завершує роботу і його зміни інтегровано, або після 7 днів бездіяльності. Робочі простори з незакоміченими змінами лишаються, незлиті гілки зберігаються."
+          "botWorkspacesDescription": "Видаляються, коли бот завершує роботу і його зміни інтегровано, або після 7 днів бездіяльності. Робочі простори з незакоміченими змінами лишаються, незлиті гілки зберігаються.",
+          "previewRuleAria": "Попередній перегляд: {{rule}}",
+          "workspaceCountWithSize_one": "1 робочий простір · {{size}}",
+          "workspaceCountWithSize_few": "{{count}} робочі простори · {{size}}",
+          "workspaceCountWithSize_many": "{{count}} робочих просторів · {{size}}",
+          "workspaceCountWithSize_other": "{{count}} робочого простору · {{size}}",
+          "workspaceCount_one": "1 робочий простір",
+          "workspaceCount_few": "{{count}} робочі простори",
+          "workspaceCount_many": "{{count}} робочих просторів",
+          "workspaceCount_other": "{{count}} робочого простору",
+          "matchingNowWithSize": "Зараз відповідає: {{count}} · {{size}}",
+          "matchingNow": "Зараз відповідає: {{count}}",
+          "workspaceCountWithSizeHide_one": "1 робочий простір · {{size}} · Приховати",
+          "workspaceCountWithSizeHide_few": "{{count}} робочі простори · {{size}} · Приховати",
+          "workspaceCountWithSizeHide_many": "{{count}} робочих просторів · {{size}} · Приховати",
+          "workspaceCountWithSizeHide_other": "{{count}} робочого простору · {{size}} · Приховати",
+          "workspaceCountHide_one": "1 робочий простір · Приховати",
+          "workspaceCountHide_few": "{{count}} робочі простори · Приховати",
+          "workspaceCountHide_many": "{{count}} робочих просторів · Приховати",
+          "workspaceCountHide_other": "{{count}} робочого простору · Приховати",
+          "previewMatches": "Переглянути збіги",
+          "previewEmpty": "Наразі жоден робочий простір не відповідає цьому правилу.",
+          "dryRunNote": "Лише пробний запуск. Нічого не буде видалено, доки ви не ввімкнете це правило.",
+          "nextRunNote": "Буде прибрано під час наступного очищення."
         },
         "protection": {
           "title": "Захист",
@@ -26230,8 +26308,7 @@
         },
         "pinAndKeep": {
           "description": "Вибрані робочі простори буде закріплено після підтвердження. Закріплені робочі простори виключено з автоматичного очищення, доки ви їх не відкріпите.",
-          "named": "Закріпити й зберегти {{name}}",
-          "label": "Закріпити й зберегти"
+          "named": "Закріпити й зберегти {{name}}"
         },
         "chatHistory": {
           "title": "Історія чатів"
@@ -26256,8 +26333,6 @@
         "workspaceCleanup": {
           "title": "Очищення робочих просторів",
           "description": "Правила лише для {{name}}. Варіант «Загальні» бере правила з розділу «Налаштування → Очищення робочих просторів».",
-          "usingGlobal": "Використовуються загальні: {{rules}}",
-          "globalDefault": "Загальні за замовчуванням: {{rules}}",
           "useGlobal": "Загальні",
           "off": "Вимк.",
           "custom": "Власні",
@@ -26265,7 +26340,10 @@
           "rulesDescription": "Які правила очищення робочих просторів застосовуються до цього проєкту.",
           "keywordCleanup": "очищення",
           "keywordDelete": "видалити",
-          "keywordMerged": "злиті"
+          "keywordMerged": "злиті",
+          "dialogRuleTitle": "правила очищення для {{name}}",
+          "paused": "Автоматичне очищення для {{name}} призупинено.",
+          "followingGlobal": "Діють глобальні правила: {{rules}}."
         }
       },
       "bitbucket": {
@@ -28651,7 +28729,7 @@
       "releaseNotReady": "Новіший випуск поки що недоступний для цього пристрою. Перевірте пізніше.",
       "updateServerUnreachable": "Не вдалося зв’язатися із сервером оновлень. Спробуйте ще раз за кілька хвилин.",
       "daemonProtocolDowngrade": "Ця збірка може використовувати старішу службу терміналів, ніж ця копія Orca, тому її встановлення тут може розірвати зв’язок з відкритими терміналами й чатами. Щоб усе одно її використати, закрийте термінали й чати, вийдіть з Orca і встановіть її вручну зі сторінки випуску.",
-      "channelUnsupportedPlatform": "Збірки «{{channel}}» випускаються лише для macOS і Windows.",
+      "channelUnsupportedPlatform": "Збірки каналу «{{channel}}» випускаються лише для macOS, Windows і Linux.",
       "unsignedDevChannel": "Збірки «{{channel}}» не підписані, а ця підписана збірка встановлює лише оновлення з підписом видавця Orca. Завантажте інсталятор зі сторінки випуску й запустіть його один раз — після цього оновлення працюватимуть як зазвичай, зокрема й повернення на Stable.",
       "linuxPackageMissing": "Завантаженого пакета вже немає в кеші оновлень. Завантажте оновлення ще раз або отримайте його на офіційній сторінці випусків.",
       "linuxPackageNotRegular": "Завантажений пакет у кеші оновлень більше не є дійсним файлом. Завантажте оновлення ще раз або отримайте його на офіційній сторінці випусків.",
