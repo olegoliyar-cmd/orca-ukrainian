@@ -51,7 +51,7 @@ writeSnapshot();
 fs.rmSync(keysFile, { force: true });
 const manifest = readJson(path.join(ROOT, 'orca-plugin.json'));
 manifest.version = /^\d+\.\d+\.\d+$/.test(ver) ? ver : manifest.version;
-manifest.description = `Інтерфейс Orca українською: повний переклад рядків Orca ${ver} (${src.keys.length.toLocaleString('uk-UA')} ${{ one: 'ключ', few: 'ключі' }[new Intl.PluralRules('uk').select(src.keys.length)] ?? 'ключів'}).`;
+manifest.description = `Увесь інтерфейс Orca українською, кожна кнопка, меню і підказка. Оновлюється сам щодня: виходить нова версія Orca, і того ж дня переклад уже готовий. Зараз: Orca ${ver}, ${src.keys.length.toLocaleString('uk-UA')} ${{ one: 'рядок', few: 'рядки' }[new Intl.PluralRules('uk').select(src.keys.length)] ?? 'рядків'}, покриття 100 %. Лише переклад: без коду й дозволів. Ukrainian UI language pack, auto-updated with every Orca release.`;
 writeJson(path.join(ROOT, 'orca-plugin.json'), manifest);
 if (!has('--no-orca') && run('orca', ['plugin', 'validate', '.', '--json']) !== 0) process.exit(1);
 if (!has('--no-install') && !has('--no-orca')) {
