@@ -2,8 +2,8 @@
   "manifestVersion": 2,
   "id": "oliyar-uk",
   "name": "Українська (Ukrainian)",
-  "version": "1.4.305",
-  "description": "Увесь інтерфейс Orca українською, кожна кнопка, меню і підказка. Оновлюється сам щодня: виходить нова версія Orca, і того ж дня переклад уже готовий. Зараз: Orca 1.4.305, 28 318 рядків, покриття 100 %. Лише переклад: без коду й дозволів. Ukrainian UI language pack, auto-updated with every Orca release.",
+  "version": "1.4.308",
+  "description": "Увесь інтерфейс Orca українською, кожна кнопка, меню і підказка. Оновлюється сам щодня: виходить нова версія Orca, і того ж дня переклад уже готовий. Зараз: Orca 1.4.308, 29 094 рядки, покриття 100 %. Лише переклад: без коду й дозволів. Ukrainian UI language pack, auto-updated with every Orca release.",
   "author": {
     "name": "Олег Оліяр",
     "url": "https://github.com/olegoliyar-cmd"
