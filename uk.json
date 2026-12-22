@@ -1667,6 +1667,7 @@
         "neverHeading_few": "Ніколи не зберігати для {{count}} сайтів",
         "neverHeading_many": "Ніколи не зберігати для {{count}} сайтів",
         "removeNever": "Прибрати",
+        "importBlockedByTeam": "Імпорт паролів вимкнено вашою командою.",
         "importFailed": "Не вдалося імпортувати паролі",
         "importDuplicates": "Уже збережено: {{count}}",
         "importConflicts": "Залишено, бо збережено інший пароль: {{count}}",
@@ -2835,6 +2836,14 @@
         "hooksStillPresent": "Хуки Orca все ще є в цьому файлі.",
         "otherBuildUsesHooks": "{{otherBuild}} досі використовує ці хуки.",
         "otherBuildUsesScripts": "{{otherBuild}} досі використовує їх.",
+        "daemonsUnverified": "Не вдалося перевірити, які фонові служби терміналів запущено.",
+        "daemonStopUnconfirmed": "Не вдалося підтвердити, що фоновий процес терміналів зупинено.",
+        "daemonReplaced": "Запустилася інша фонова служба терміналів. Перевірте план видалення ще раз.",
+        "retiredMacServiceStopUnconfirmed": "Не вдалося підтвердити, що попередню службу терміналів macOS зупинено.",
+        "daemonStillRunning": "Фоновий процес терміналів досі працює.",
+        "macServicePidUnverified": "Не вдалося перевірити PID служби терміналів macOS",
+        "macServicesTooMany": "Забагато служб терміналів macOS для безпечного відновлення",
+        "macServiceReleaseFailed": "Не вдалося вивантажити службу терміналів macOS.",
         "stillInstalledUnits": "Досі встановлено: {{units}}",
         "stillUsedByAgents": "Досі використовується: {{names}}.",
         "unverifiedDaemon": "Orca не вдалося перевірити ідентифікатор процесу. Зупиніть фоновий процес терміналів вручну."
@@ -24250,7 +24259,8 @@
         "automaticSwitchOnwardMoved": "Вхід у {{from}} не виконано. Переключено на {{to}}",
         "permissionNextMessage": "{{mode}} застосується з вашого наступного повідомлення. Зупиніть цю відповідь, щоб застосувати зараз.",
         "permissionOwnNextMessage": "Налаштування {{agent}} застосуються з вашого наступного повідомлення. Зупиніть цю відповідь, щоб застосувати їх зараз.",
-        "codexModelRerouted": "Codex змінив модель: {{from}} → {{to}}."
+        "codexModelRerouted": "Codex змінив модель: {{from}} → {{to}}.",
+        "dshSandboxKept": "Цей чат збережено з увімкненою пісочницею DeepSeek Harness, тому команди й зміни файлів починаються в пісочниці. З повним доступом Orca автоматично схвалює запити на запуск поза нею. Щоб працювати без пісочниці, почніть новий чат."
       },
       "composer": {
         "planMode": "План",
@@ -25113,7 +25123,22 @@
         "title": "Контекст",
         "estimated": "Оцінка за останньою відповіддю.",
         "deferredNote": "Завантажується на вимогу. Не враховується в загальному використаному обсязі.",
-        "percentLabel": "Використано {{percent}}% контексту"
+        "percentLabel": "Використано {{percent}}% контексту",
+        "categories": {
+          "systemPrompt": "Системний запит (prompt)",
+          "systemTools": "Системні інструменти",
+          "deferredSystemTools": "Системні інструменти (за потреби)",
+          "mcpTools": "Інструменти MCP",
+          "deferredMcpTools": "Інструменти MCP (за потреби)",
+          "mcpInstructions": "Інструкції MCP",
+          "customAgents": "Власні агенти",
+          "memoryFiles": "Файли памʼяті",
+          "skills": "Навички (skills)",
+          "messages": "Повідомлення",
+          "autocompactBuffer": "Буфер автостискання",
+          "compactBuffer": "Буфер стискання",
+          "freeSpace": "Вільно"
+        }
       },
       "contextMenu": {
         "copyOrcaSessionId": "Копіювати ID сеансу Orca",
@@ -26371,7 +26396,8 @@
         "controls": "Керування зображенням",
         "removed": "Прибрано: {{count}}",
         "showNotes": "Показати нотатки ({{count}})",
-        "zoomToggleLabel": "{{current}} — {{action}}"
+        "zoomToggleLabel": "{{current}} — {{action}}",
+        "copyToRecover": "Скопіюйте нотатки, вставте їх у безпечне місце, потім натисніть «Відхилити», щоб закрити."
       },
       "attachment": {
         "preview": "Переглянути вкладення"
@@ -26453,6 +26479,9 @@
         "hoursMinutesSeconds": "{{hours}} год {{minutes}} хв {{seconds}} с",
         "minutesSeconds": "{{minutes}} хв {{seconds}} с",
         "seconds": "{{seconds}} с"
+      },
+      "groupMember": {
+        "sendInRoom": "Надсилати повідомлення в груповий чат."
       }
     },
     "tab": {
@@ -28681,58 +28710,16 @@
     },
     "multiRepo": {
       "heading": "Репозиторії робочого простору ({{count}})",
-      "updateHost": "Оновіть Orca на {{host}} (і на комп’ютері, через який до нього підключаються), щоб бачити тут усі репозиторії цієї папки завдань",
-      "statusReadFailed": "Не вдалося прочитати репозиторії цієї папки завдань. Коміт і надсилання вимкнено, доки оновлення не вдасться.",
-      "otherReposUnreadable": "Не вдалося прочитати інші репозиторії цієї папки завдань: {{reason}}",
       "clean": "Робоче дерево чисте",
-      "emptyDiff": "Текстова різниця (diff) недоступна",
-      "includeRepo": "Додати {{name}} до пакетної операції",
-      "excluded": "Виключено",
-      "pushPr": "Надіслати (push) і створити PR",
-      "loadingDiff": "Завантаження різниці (diff)...",
-      "allRepos": "Усі репозиторії",
       "refresh": "Оновити репозиторії",
-      "prSummaryTooltip": "Pull request у різних репозиторіях",
-      "prCountSummary": "PR: {{open}}/{{total}}",
-      "prPopoverTitle": "Pull request",
-      "refreshPrs": "Оновити pull request",
-      "noPr": "Немає PR",
-      "prRefreshFailed": "Не вдалося оновити стан pull request.",
-      "batchCommitted": "Закомічено {{summary}}",
-      "batchPushed": "Надіслано (push) {{repos}}",
-      "commit": "Закомітити",
-      "batchCommit": "Закомітити ({{count}})",
-      "commitPlaceholder": "Повідомлення коміту",
-      "batchPushPr": "Надіслати (push) і створити PR ({{count}})",
-      "includedSummary": "Включено репозиторіїв: {{included}} із {{total}}",
-      "includeAll": "Включити все",
       "unavailable": "Недоступно",
       "projectOverview": "Вихідні копії",
       "projectHint": "Перегляд лише для читання. Створіть робочий простір, щоб працювати в окремих гілках.",
       "createWorkspace": "Створити робочий простір",
       "missingMember": "{{name}} недоступний",
       "loadingOverview": "Перевірка репозиторіїв…",
-      "detachedHead": "Відокремлений HEAD",
-      "includeFile": "Додати {{path}} до коміту",
-      "changedDraft": "Файли або гілки змінилися. Перегляньте вибір перед комітом.",
-      "reviewed": "Підтвердити вибір",
-      "selectedCount_one": "Вибрано {{count}} файл",
-      "selectedCount_few": "Вибрано {{count}} файли",
-      "selectedCount_many": "Вибрано {{count}} файлів",
-      "selectedCount_other": "Вибрано {{count}} файлу",
-      "upgradeActions": "Оновіть Orca на хості, щоб безпечно робити коміти й надсилати зміни.",
-      "unavailableWarning": "Оновіть або виключіть недоступні репозиторії, щоб продовжити.",
-      "detached": "Перейдіть на гілку перед комітом або надсиланням.",
-      "hasConflicts": "Розв’яжіть конфлікти злиття перед комітом або надсиланням.",
-      "mixedBranches": "Гілки відрізняються. Виберіть один репозиторій або вирівняйте гілки, щоб продовжити.",
-      "missingCheckout": "Відновіть вихідну копію в {{path}}, а потім оновіть.",
-      "stagedCount": "{{count}} лише підготовлено",
-      "stagedCount_one": "{{count}} лише підготовлено",
-      "stagedCount_few": "{{count}} лише підготовлено",
-      "stagedCount_many": "{{count}} лише підготовлено",
-      "stagedCount_other": "{{count}} лише підготовлено",
-      "unavailableDiff": "Файл або копія недоступні. Відновіть їх або оновіть список репозиторіїв.",
-      "retryDiff": "Повторити diff"
+      "selectRepo": "Вибрати репозиторій",
+      "repoNotLoaded": "Робочу копію цього репозиторію ще не завантажено в Orca."
     },
     "projectSecrets": {
       "checkFailedTitle": "Не вдалося перевірити потрібні секрети на цьому хості",
@@ -34228,14 +34215,6 @@
       "mentionLabelChat": "Згаданий бот: {{name}}, чат"
     },
     "newChatWithAgent": "Новий чат з {{name}} · {{agent}}",
-    "agentSwitch": {
-      "title": "Перемкнути {{name}} на {{agent}}?",
-      "description": "Головний чат {{name}} почнеться заново на {{agent}}. Поточна розмова залишиться в історії.",
-      "kept": "Зберігаються: особистість, пам’ять, автоматизації, коннектори",
-      "notKept": "Не зберігається: поточна розмова",
-      "threads": "Гілки розмов у Slack, пов’язані з наявним чатом Orca, зберігають агента цього чату",
-      "action": "Перемкнути на {{agent}}"
-    },
     "avatar": {
       "intake": {
         "tooBig": "Це зображення більше за 10 МБ.",
@@ -34266,7 +34245,11 @@
         "face": "Згенерувати картинку",
         "agent": "Згенерувати за допомогою {{agent}}",
         "setupAgents": "Налаштуйте Codex, Grok або Antigravity, щоб створювати зображення.",
-        "signInForPicture": "Увійдіть, щоб створити зображення"
+        "signInForPicture": "Увійдіть, щоб створити зображення",
+        "tryAgain": "Спробувати ще раз",
+        "discard": "Відхилити",
+        "unsaved": "Нове зображення, ще не збережено: {{description}}",
+        "readyFor": "Нове зображення для {{name}} готове"
       }
     },
     "linear": {
@@ -35451,7 +35434,8 @@
       "hideSleepingBots": "Сховати сплячих ботів",
       "hideSleepingBotsAria": "Сховати ботів, які нічого не виконують, не чекають на вас і не мають непрочитаного",
       "noneMatch": "Жоден бот не відповідає цим фільтрам.",
-      "hidePoppedOut": "Сховати ботів в окремих вікнах"
+      "hidePoppedOut": "Сховати ботів в окремих вікнах",
+      "manualSortSwitchDescription": "У ручному режимі боти лишаються там, куди ви їх перетягнете."
     },
     "toolApp": {
       "address": "Адреса",
@@ -36189,7 +36173,7 @@
     "homeAgentSwitch": {
       "title": "Перемкнути {{name}} на {{agent}}?",
       "action": "Перемкнути на {{agent}}",
-      "body": "Цей чат, нові чати й автоматизації використовуватимуть {{agent}}. Інші чати та гілки розмови Slack не зміняться."
+      "body": "Головний чат, нові чати й автоматизації використовуватимуть {{agent}}. Інші чати та гілки розмов у Slack не зміняться."
     },
     "followUpsChangeNotice": {
       "title": "Нове: боти читають повідомлення раніше",
@@ -36641,8 +36625,14 @@
     "remindHelp": "Нагадувати про оновлення",
     "auto": "Автооновлення",
     "policy": "Оновленнями керує ваша команда",
-    "invite": "Оновлювати CLI агентів автоматично?",
-    "keep": "Залишити нагадування",
+    "defaultOn": "Отримуйте найновіші моделі раніше",
+    "defaultOnBody": "Orca встановлює оновлення агентів, де це можливо, або нагадує про них.",
+    "gotIt": "Зрозуміло",
+    "turnOff": "Вимкнути автооновлення",
+    "turnedOff": "Автооновлення вимкнено",
+    "turnedOffBody": "Нагадування про оновлення ви все одно отримуватимете.",
+    "latestModel": "Остання модель",
+    "newBadge": "Нове",
     "updating": "Оновлення…",
     "tryAgain": "Спробувати ще раз",
     "update": "Оновити",
@@ -37372,6 +37362,10 @@
   },
   "projectSetup": {
     "absolutePath": "Шлях до проєкту має бути абсолютним",
+    "folderDoesNotExist": "Папки не існує: {{path}}. Виберіть наявну папку.",
+    "pathNotFolder": "Шлях не є папкою: {{path}}. Виберіть папку.",
+    "sourceIdentityUnconfirmed": "Не вдалося підтвердити ідентифікатор проєкту на вихідному хості.",
+    "folderInaccessible": "Немає доступу до папки: {{path}}. Перевірте дозволи й спробуйте ще раз.",
     "folderAlreadyLinked": "Цю папку вже повʼязано з іншим проєктом.",
     "folderRequired": "Проєкт-папка має бути повʼязаний із папкою на вибраному хості.",
     "ambiguousSourceFolder": "Не вдалося однозначно визначити вихідну папку. Виберіть проєкт ще раз.",
