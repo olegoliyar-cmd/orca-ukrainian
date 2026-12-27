@@ -1183,6 +1183,15 @@
     }
   },
   "editor": {
+    "recoveredText": {
+      "openedTitle": "Відновлено незбережений текст із {{workspace}}",
+      "openedIn": "Відкрито в {{target}}: {{files}}",
+      "show": "Показати",
+      "waitingTitle": "Незбережений текст із {{project}} очікує на {{host}}",
+      "opensWhenBack": "Він відкриється сам, щойно {{host}} знову буде доступний.",
+      "openHere": "Відкрити тут",
+      "openHereFailed": "Деякі файли не вдалося відкрити тут. Текст збережено."
+    },
     "richMarkdown": {
       "tooLarge": "Розмір файлу перевищує обмеження візуального редагування {{limit}}. Натомість показано режим вихідного тексту.",
       "openAnyway": "Усе одно відкрити"
@@ -1291,8 +1300,7 @@
       "appearance": "Вигляд",
       "notifications": "Сповіщення",
       "keyboardShortcuts": "Сполучення клавіш",
-      "privacySecurity": "Конфіденційність і безпека",
-      "usageAccounts": "Використання й облікові записи"
+      "privacySecurity": "Конфіденційність і безпека"
     },
     "chat": {
       "permissionsAgentsLink": "Налаштування → Агенти",
@@ -1363,6 +1371,7 @@
         "restartAdministrator": "Перезапустити від імені адміністратора",
         "administratorLabel": "Режим адміністратора",
         "administratorScope": "Дозволи програми Orca. У вже відкритих терміналах вони можуть відрізнятися.",
+        "wslHostNote": "Щоб працювати в WSL, використовуйте проєкт на хості WSL.",
         "administratorDialogScope": "Це змінює дозволи для всієї програми. SSH і WSL зберігають власні дозволи.",
         "closeLocalSessions": "Збережіть роботу, закрийте всі локальні сеанси терміналів, а потім вийдіть з Orca.",
         "launchStandard": "Відкрийте Orca звичайним способом із меню «Пуск» Windows.",
@@ -1951,7 +1960,8 @@
       "reasoningEffort": "Рівень міркування",
       "search": {
         "duration": "тривалість"
-      }
+      },
+      "runtimeWhere": "Виберіть, де Orca шукає агентів і запускає їх."
     },
     "followSymlinkedDirectoriesKeywords": {
       "symlink": "символічне посилання",
@@ -2116,7 +2126,8 @@
       "iconPickErrors": {
         "notPng": "Значки репозиторію мають бути файлами PNG.",
         "tooLarge": "Зображення значка репозиторію має бути не більшим за 256 КБ."
-      }
+      },
+      "projectRuntimeWhere": "Виберіть, де запускаються термінали й агенти цього проєкту."
     },
     "editor": {
       "remoteJsonSchemas": "Завантажувати схеми JSON",
@@ -2163,7 +2174,7 @@
       "fileChangedOnDisk": "{{file}} змінено на диску.",
       "pictureCurrent": "Поточне зображення",
       "agent": "Агент",
-      "agentModelDescription": "Застосовується до чатів ботів і автоматизацій. Наявні головні чати оновляться з наступного повідомлення.",
+      "agentModelDescription": "Застосовується до чатів ботів і автоматизацій. Наявні головні чати та групи оновляться з наступного повідомлення.",
       "permissions": "Дозволи",
       "permissionsDescription": "Застосовується до нових чатів і наявних головних чатів.",
       "active": "Активний",
@@ -2316,8 +2327,6 @@
         "undoTip": "Повертає MEMORY.md до стану до цього впорядкування. Копії в тематичних файлах і архіві залишаються.",
         "undoAction": "Скасувати",
         "showAll": "Показати всі ({{count}})",
-        "everyDayAfterLine": "Щодня після {{time}}",
-        "everySevenDaysAfterLine": "Кожні 7 днів після {{time}}",
         "everyDay": "Щодня",
         "everySevenDays": "Кожні 7 днів",
         "subtitle": "Впорядковує пам’ять, коли з’являються нові чати.",
@@ -2976,7 +2985,11 @@
       "keywordScreen": "екран",
       "keywordLock": "блокування"
     },
+    "orcaAccount": {
+      "optional": "(необов’язково)"
+    },
     "linkedAccounts": {
+      "description": "Дає змогу ботам, якими з вами поділилися, розпізнавати вас у кожному сервісі.",
       "anotherAccount": "Інший обліковий запис",
       "cancel": "Скасувати",
       "link": "Прив’язати",
@@ -3706,6 +3719,16 @@
           "items": "елементи"
         }
       },
+      "shallowCloneRepack": {
+        "title": "Впорядковувати сховище Git у неглибоких клонах",
+        "description": "Об’єднує pack-файли Git, коли в клоні з неповною історією їх накопичується забагато, щоб Git лишався швидким. Для повних клонів Orca вже це робить. Потрібен Git 2.56 або новіший.",
+        "kw": {
+          "git": "git",
+          "repack": "перепакування",
+          "maintenance": "обслуговування",
+          "disk": "диск"
+        }
+      },
       "macTerminalHostIdentity": {
         "title": "Зберігати доступ до локальної мережі в терміналах",
         "description": "Не дає терміналам на цьому Mac втрачати доступ до локальної мережі після оновлення або збою Orca.",
@@ -4335,7 +4358,8 @@
       "ensure": {
         "simulator": {
           "tab": {
-            "372d21d428": "Мобільний емулятор"
+            "372d21d428": "Мобільний емулятор",
+            "shuttingDown": "Вимкнення…"
           }
         }
       },
@@ -5105,7 +5129,6 @@
     "hooks": {
       "useComposerState": {
         "b2ead86962": "Не вдалося визначити базову гілку PR.",
-        "3db83fc58a": "На цьому хості немає доступного шляху проєкту для вкладень.",
         "ba6cb77082": "Не вдалося підключитися до проєкту.",
         "chooseOrAddProjectBeforeWorkspace": "Виберіть або додайте проєкт, перш ніж створювати робочий простір.",
         "folderWorkspaceCreateFailedTitle": "Не вдалося створити робочий простір папки",
@@ -5114,13 +5137,7 @@
         "githubLinkUnresolvedForProject": "Не вдалося завантажити {{repository}}#{{number}}. Переконайтеся, що він існує, що у вас є до нього доступ і що він стосується репозиторію origin або upstream вибраного проєкту.",
         "githubItemUnresolved": "Не вдалося знайти елемент GitHub перед створенням робочого простору.",
         "5f3d2c8a1b": "Не вдалося визначити базову гілку MR.",
-        "dropPartiallyAttached_one": "Не вдалося вкласти {{failureCount}} з {{count}} елемента.",
-        "dropPartiallyAttached_other": "Не вдалося вкласти {{failureCount}} з {{count}} елемента.",
-        "dropPartiallyAttached_few": "Не вдалося вкласти {{failureCount}} з {{count}} елементів.",
-        "dropPartiallyAttached_many": "Не вдалося вкласти {{failureCount}} з {{count}} елементів.",
-        "dropPartiallyAttached": "Не вдалося прикріпити елементи: {{failureCount}} із {{count}}.",
         "folderSetupSupportCheckFailed": "Не вдалося перевірити, чи виконує цей хост скрипти налаштування папок. Спробуйте ще раз.",
-        "addAttachmentFailed": "Не вдалося додати вкладення.",
         "sparseError": {
           "emptyDirectories": "Введіть принаймні одну директорію відносно репозиторію.",
           "invalidDirectories": "Використовуйте директорії відносно репозиторію, а не кореневі чи батьківські шляхи.",
@@ -5149,7 +5166,8 @@
         "nativeDropTempCopyFailed_other": "Orca не вдалося скопіювати {{count}} перетягнутого файлу.",
         "nativeDropTempCopyFailed_few": "Orca не вдалося скопіювати {{count}} перетягнуті файли.",
         "nativeDropTempCopyFailed_many": "Orca не вдалося скопіювати {{count}} перетягнутих файлів.",
-        "nativeDropTempCopyFailed": "Orca не вдалося скопіювати перетягнуті файли ({{count}})."
+        "nativeDropTempCopyFailed": "Orca не вдалося скопіювати перетягнуті файли ({{count}}).",
+        "osDropOpenFailed": "Не вдалося відкрити {{fileName}}. Перевірте, що файл досі існує та його хост підключено, а потім перетягніть його ще раз."
       },
       "useIpcEvents": {
         "0e3cf53060": "Вкладку браузера {{value0}} не знайдено",
@@ -5253,9 +5271,9 @@
         "unreadableSkillSource": "Одна з папок навичок не відповіла, тому цей статус може бути неповним."
       },
       "useMacosTccPromptNotice": {
-        "titleOne": "macOS щойно показала запит доступу до файлів",
+        "fileAccessTitle": "macOS запитала доступ до файлів",
         "titleMany": "macOS показала запитів доступу до файлів: {{count}}",
-        "subtitle": "Повний доступ до диска вимикає ці запити.",
+        "subtitle": "Повний доступ до диска може зменшити кількість таких запитів.",
         "enable": "Увімкнути повний доступ до диска",
         "close": "Закрити",
         "dismiss": "Більше не показувати"
@@ -5826,6 +5844,7 @@
         "createWorkspace": "Створити робочий простір"
       },
       "PullRequestConfirmation": {
+        "addedToMergeQueue": "Pull request додано до черги злиття",
         "closeTitle": "Закрити PR #{{number}}?",
         "mergeLabel": "Створити коміт злиття",
         "mergeTitle": "Злити PR #{{number}} з комітом злиття?",
@@ -7204,6 +7223,7 @@
             "e4aa243f8c": "Перезапустити фонову службу",
             "retry": "Спробувати ще раз",
             "retrying": "Повторна спроба…",
+            "wslStartRetryHint": "WSL надто довго не відповідала. Коли WSL буде готова, кнопка «Спробувати ще раз» знову запустить цей термінал і виконає команду, що ще на нього чекає.",
             "retryUnavailable": "Поки що не вдалося відновити з’єднання. Спробуйте ще раз трохи згодом.",
             "ownerUnaskedDaemon": "Цей термінал, імовірно, усе ще виконує старіша служба терміналів, тому Orca не запустила другу копію. Закрийте Orca і відкрийте знову, щоб спробувати перепідключити його.",
             "retryStillHeld": "Усе ще утримується. Закрийте Orca і відкрийте знову.",
@@ -7235,7 +7255,8 @@
             "inputClosedDetail": "Його програма, можливо, ще працює, але введений текст до неї вже не доходить. Перезапуск завершить цю програму й відкриє тут новий термінал.",
             "dismiss": "Закрити",
             "close": "Закрити",
-            "restart": "Перезапустити"
+            "restart": "Перезапустити",
+            "inputClosedRestart": "Перезапустити"
           },
           "TerminalPane": {
             "ac112e9036": "Прибрати заголовок",
@@ -7400,12 +7421,10 @@
           },
           "PinnedTabCloseDialog": {
             "6c190f295a": "Закрити закріплену вкладку?",
-            "0d1963f4a6": "Цю вкладку закріплено. Справді закрити її?",
-            "dont_ask_again": "Більше не запитувати для закріплених вкладок",
             "0b38ee2f86": "Скасувати",
             "c337c9d75c": "Закрити",
             "unsent_notes_title": "Відкинути невідправлені нотатки?",
-            "unsent_notes_description": "У цій вкладці є невідправлені нотатки. Якщо її закрити, їх буде видалено."
+            "unsent_notes_discard": "Відхилити"
           },
           "TerminalSshReconnectOverlay": {
             "authFailed": "Помилка автентифікації на {{value0}}. Підключіться знову, щоб продовжити цей сеанс термінала.",
@@ -8767,7 +8786,8 @@
               "33d38e2177": "Вивід",
               "c2d7b23d57": "Ввід",
               "9d166247ee": "Запис у кеш",
-              "cc28cb965e": "Читання з кешу"
+              "cc28cb965e": "Читання з кешу",
+              "throughDate": "До {{date}}"
             }
           }
         },
@@ -8976,7 +8996,7 @@
           "updateAction_many": "Оновити {{count}} навичок"
         },
         "SkillUpdateRow": {
-          "replaceWithOrca": "Замінити копією від Orca (зі збереженням резервної копії)"
+          "replaceWithOrca": "Замінити копією з цієї версії Orca (з резервною копією)"
         },
         "SkillFreshnessStatusPill": {
           "updateAvailable": "Доступне оновлення",
@@ -9306,7 +9326,8 @@
         },
         "SkillSharedLinksView": {
           "loading": "Завантаження спільних посилань…",
-          "noMatches": "За цим пошуковим запитом посилань не знайдено."
+          "noMatches": "За цим пошуковим запитом посилань не знайдено.",
+          "refreshFailed": "Не вдалося оновити посилання"
         },
         "managedInstall": {
           "versionLabel": "Версія",
@@ -9775,12 +9796,7 @@
           "removeContainedProjects_one": "Прибрати {{count}} проєкт із групи",
           "removeContainedProjects_other": "Прибрати {{count}} проєкту з групи",
           "removeContainedProjects_few": "Прибрати {{count}} проєкти з групи",
-          "removeContainedProjects_many": "Прибрати {{count}} проєктів із групи",
-          "deleteGroupDescription": "Видалити <name>{{name}}</name>.",
-          "moreProjects_one": "+ще {{count}}",
-          "moreProjects_other": "+ще {{count}}",
-          "moreProjects_few": "+ще {{count}}",
-          "moreProjects_many": "+ще {{count}}"
+          "removeContainedProjects_many": "Прибрати {{count}} проєктів із групи"
         },
         "ProjectGroupNameDialog": {
           "d99a034073": "Скасувати",
@@ -10580,7 +10596,11 @@
           "alsoRemoveWorkspaces_one": "Також прибрати цей робочий простір з Orca",
           "alsoRemoveWorkspaces_other": "Також прибрати з Orca ці {{count}} робочого простору",
           "alsoRemoveWorkspaces_few": "Також прибрати ці {{count}} робочі простори з Orca",
-          "alsoRemoveWorkspaces_many": "Також прибрати ці {{count}} робочих просторів з Orca"
+          "alsoRemoveWorkspaces_many": "Також прибрати ці {{count}} робочих просторів з Orca",
+          "automationsStop_one": "{{count}} автоматизація перестане запускатися.",
+          "automationsStop_other": "{{count}} автоматизації перестануть запускатися.",
+          "automationsStop_few": "{{count}} автоматизації перестануть запускатися.",
+          "automationsStop_many": "{{count}} автоматизацій перестануть запускатися."
         },
         "HostRenameDialog": {
           "1a2b3c4d5e": "Перейменувати хост",
@@ -10939,7 +10959,8 @@
           "wsl1Reason": "WSL 1 не може запускати хост Orca; перетворіть за допомогою {{command}}",
           "noWsl2Title": "Дистрибутивів WSL 2 не знайдено",
           "noWsl2Install": "Установіть дистрибутив із термінала Windows командою {{command}}, а потім натисніть «Оновити».",
-          "startingDistro": "Запуск {{distro}}…"
+          "startingDistro": "Запуск {{distro}}…",
+          "descriptionOffline": "Git, файли й термінали працюють нативно в Linux. Проєкти WSL, відкриті з Windows, перебувають офлайн, доки ви не виберете «Перенести на хост …» у меню проєкту."
         },
         "wslHostRowStatus": {
           "connecting": "Запуск",
@@ -10968,6 +10989,7 @@
         "addRepoWslHostFolderPicker": {
           "otherDistro": "Ця папка міститься в {{value0}}, а не в {{value1}}.",
           "outsideDistro": "Виберіть папку всередині {{value0}}.",
+          "typedPath": "Введіть шлях Linux або шлях усередині \\\\wsl.localhost\\{{value0}}.",
           "underDistro": "Цей хост може додавати лише папки в \\\\wsl.localhost\\{{value0}}."
         },
         "CacheTimer": {
@@ -12428,7 +12450,6 @@
           "hostSetupCheckingCapability": "Перевірка можливостей хоста",
           "cloneFromUrl": "Клонувати з URL",
           "existingFolder": "Наявна папка",
-          "projectRuntimeDescription": "Виберіть, де запускати цей проєкт: у Windows чи WSL.",
           "nestedHostLabel": "{{value0}} через {{value1}}",
           "externalWorktrees": "Зовнішні worktree",
           "externalWorktreesDescription": "Окремо для цього проєкту визначте, чи показувати worktree, створені поза Orca.",
@@ -13418,7 +13439,6 @@
             "8a17fd6026": "стабільний",
             "a79d266f71": "сеанс",
             "afbf35be68": "стабільний сеанс",
-            "agentRuntimeDescription": "Виберіть Windows або WSL для виявлення й запуску агентів.",
             "runtime": "середовище виконання",
             "agentLocation": "розташування агентів",
             "installedAgentsWsl": "встановлені агенти у wsl",
@@ -14630,7 +14650,6 @@
             "883aad2801": "Параметри відображення проєкту в бічній панелі та вкладках.",
             "keepForkUpToDate": "Підтримувати форк актуальним",
             "keepForkUpToDateDescription": "Безпечно оновлювати цей форк з upstream перемотуванням уперед (fast-forward).",
-            "projectRuntimeDescription": "Виберіть, де запускати цей проєкт: у Windows чи WSL.",
             "githubAccountDescription": "Прив’яжіть обліковий запис gh зі сховища ключів для викликів GitHub API цього проєкту.",
             "githubAccountKeyword": "обліковий запис github",
             "ghAccount": "обліковий запис gh",
@@ -16154,11 +16173,11 @@
           "reportingDisclosure": "У поданні «Пристрої» показано вашу версію Orca, канал випусків, назву пристрою, платформу, стан оновлення, обов’язкові плагіни, які Orca не вдалося встановити, і час останнього звіту пристрою.",
           "benefitsTitle": "Входить до вашого облікового запису",
           "artifactsTitle": "Поширення артефактів",
-          "artifactsDescription": "Публікуйте файли HTML і Markdown та керуйте всіма спільними посиланнями з Orca.",
+          "artifactsDescription": "Публікуйте файли HTML і Markdown як посилання, які може відкрити будь-хто.",
           "relayTitle": "Orca Relay",
-          "relayDescription": "Підключайте Orca Mobile до цього комп’ютера через мобільну мережу або будь-який Wi-Fi.",
+          "relayDescription": "Підключайтеся до цього комп’ютера з телефона з будь-якої мережі.",
           "skillsTitle": "Поширення навичок",
-          "skillsDescription": "Діліться навичками (skill) за прихованим посиланням і встановлюйте їх на інших пристроях.",
+          "skillsDescription": "Надсилайте навички за посиланням і встановлюйте їх на інших пристроях.",
           "keywordAccount": "обліковий запис",
           "keywordLogin": "вхід",
           "keywordLogout": "вихід",
@@ -16305,8 +16324,8 @@
           "updateServerDefaults": "Оновіть цей сервер, щоб налаштувати типову видимість."
         },
         "EphemeralVmCleanupStopDialog": {
-          "title": "Зупинити очищення?",
-          "description": "ВМ може й далі працювати та спричиняти витрати. Ви зможете повторити очищення пізніше.",
+          "title": "Зупинити очищення {{name}}?",
+          "description": "ВМ може й далі працювати, і за неї можуть стягувати плату. Можна спробувати пізніше.",
           "cancel": "Продовжити очищення",
           "stopping": "Зупинення…",
           "confirm": "Зупинити очищення"
@@ -16590,6 +16609,7 @@
           "automationsLeftDisabled_other": "Сервер Orca цього хоста перейняв {{count}} автоматизації, але не зміг знову їх увімкнути. Увімкніть їх у розділі «Автоматизації».",
           "automationsLeftDisabled_few": "Сервер Orca цього хоста перейняв {{count}} автоматизації, але не зміг знову їх увімкнути. Увімкніть їх у розділі «Автоматизації».",
           "automationsLeftDisabled_many": "Сервер Orca цього хоста перейняв {{count}} автоматизацій, але не зміг знову їх увімкнути. Увімкніть їх у розділі «Автоматизації».",
+          "unsavedEditsAfterRestart": "Ваші незбережені зміни в перенесених проєктах з’являться після перезапуску Orca.",
           "launchSessionEnded": "Термінали на цьому Mac могли втратити доступ до локальної мережі, оскільки завершився сеанс SSH, який запустив сервер Orca цього хоста. Перезапустіть сервер Orca, щоб відновити доступ.",
           "behindRolledBack": "Працює старіша версія сервера Orca, ніж цей застосунок; останнє оновлення було відкочено. Натисніть «Оновити сервер», щоб спробувати ще раз.",
           "behindNoTemplate": "Працює версія сервера Orca, яку цей застосунок не може оновити: у цій збірці немає сервера для цього хоста.",
@@ -16681,6 +16701,7 @@
           "nothingNew": "Немає нічого нового для додавання.",
           "notReflected": "Змінено або прибрано у старішій версії; сервер зберігає власну копію",
           "cancel": "Скасувати",
+          "pathConflict": "Нічого не перенесено: {{path}} уже є на сервері Orca цього хоста як інший проєкт. Щоб використовувати проєкт із сервера, закрийте це вікно й виберіть «Залишити версію сервера…» у меню хоста.",
           "confirm": "Перенести нові проєкти",
           "kind": {
             "repository": "Репозиторій {{name}}",
@@ -16728,6 +16749,7 @@
           "forceUpdate": "Примусово оновити",
           "chip": "WSL",
           "notStartedAsWslHost": "Цей сервер запущено через SSH-хост, тому проєкти не можна перенести сюди. Щоб це виправити, перезапустіть його як хост WSL.",
+          "distroIdUnproven": "Цей сервер запущено без ідентифікатора, який Windows надає цьому дистрибутиву, тому проєкти не можна перенести сюди. Щоб це виправити, перезапустіть його.",
           "restartAsWslHost": {
             "button": "Перезапустити як хост WSL",
             "title": "Перезапустити як хост WSL?",
@@ -16836,7 +16858,12 @@
           "title": "Відновити прибрані хости?",
           "description": "Повернути видалені хости з ~/.ssh/config у «Налаштування» та всі списки вибору хостів.",
           "none": "Немає прибраних хостів із ~/.ssh/config.",
-          "confirm": "Відновити"
+          "confirm": "Відновити",
+          "showHosts": "Показати хости",
+          "titleCount_one": "Відновити {{count}} прибраний хост?",
+          "titleCount_few": "Відновити {{count}} прибрані хости?",
+          "titleCount_many": "Відновити {{count}} прибраних хостів?",
+          "titleCount_other": "Відновити {{count}} прибраного хоста?"
         },
         "SshTargetList": {
           "addedInOrca": "Додані в Orca",
@@ -18033,7 +18060,9 @@
               "03d238218c": "Подробиці",
               "a9bf7c171a": "Не вдалося надіслати зміни",
               "834cb3f23d": "Виправити за допомогою ШІ",
-              "783a808870": "Закрити"
+              "783a808870": "Закрити",
+              "kindLint": "Лінтер",
+              "kindHook": "Хук"
             },
             "97e7124eac": "Не вдалося оновити керування версіями. Спробуйте ще раз.",
             "b8c2e1a904": "{{value0}} → {{value1}}",
@@ -18335,6 +18364,11 @@
                 "sendComment": "Надіслати",
                 "commentingRequiresGitHubPrTarget": "Для коментування потрібен цільовий репозиторій PR на GitHub.",
                 "selectWorkspaceBeforeAiAction": "Виберіть робочий простір, перш ніж запускати дію ШІ.",
+                "commentLaunchStillFinishing": "Попередній запуск за коментарями ще завершується.",
+                "commentsStillLoading": "Коментарі ще завантажуються.",
+                "openReviewBeforeAiAction": "Відкрийте PR або MR, перш ніж запускати дію AI.",
+                "openGitHubPrBeforeResolvingComments": "Відкрийте PR на GitHub, перш ніж опрацьовувати коментарі.",
+                "openGitLabMrBeforeResolvingComments": "Відкрийте MR на GitLab, перш ніж опрацьовувати коментарі.",
                 "operation": {
                   "rebase": "Перебазування",
                   "merge": "Злиття",
@@ -18790,9 +18824,17 @@
                 "line": {
                   "total": {
                     "chip": {
-                      "daa8e8e59b": "Додано рядків: {{value0}}, видалено: {{value1}}",
                       "8a9b97b666": "Додано рядків: {{value0}}",
                       "52c366d88d": "Видалено рядків: {{value0}}",
+                      "additions_one": "{{count}} додавання",
+                      "additions_few": "{{count}} додавання",
+                      "additions_many": "{{count}} додавань",
+                      "additions_other": "{{count}} додавання",
+                      "deletions_one": "{{count}} видалення",
+                      "deletions_few": "{{count}} видалення",
+                      "deletions_many": "{{count}} видалень",
+                      "deletions_other": "{{count}} видалення",
+                      "countsJoin": "{{value0}}, {{value1}}",
                       "4c1f70ba92": "{{value0}} — код тестів: додано рядків: {{value1}}, видалено: {{value2}}",
                       "6b2d0f14a7": "Тести",
                       "9e4a3c5081": "Без тестів",
@@ -19617,6 +19659,7 @@
             "listLabel": "Проєкти",
             "noProjects": "Проєктів ще немає.",
             "projectDetail": "Проєкт",
+            "hostsConfigured": "Налаштовано хостів: {{count}}",
             "manageProjects": "Керувати проектами"
           },
           "RunTargetCombobox": {
@@ -21270,7 +21313,13 @@
           "directoryAccessRequestOverflow": "{{folders}} та ще {{count}}",
           "directoryAccessRequestMultiple": "Попередній перегляд запитує дозвіл на читання файлів у {{folders}}.",
           "allowDirectories": "Дозволити доступ до папок ({{count}})",
-          "editAddressControl": "Змінити адресу"
+          "editAddressControl": "Змінити адресу",
+          "networkBlockedHostsOverflow": "{{hosts}} та ще {{count}}",
+          "networkBlockedNotice_one": "Заблоковано {{count}} запит до {{hosts}}. Попередній перегляд завантажує лише файли робочого простору, тому частина цієї сторінки може не працювати.",
+          "networkBlockedNotice_few": "Заблоковано {{count}} запити до {{hosts}}. Попередній перегляд завантажує лише файли робочого простору, тому частина цієї сторінки може не працювати.",
+          "networkBlockedNotice_many": "Заблоковано {{count}} запитів до {{hosts}}. Попередній перегляд завантажує лише файли робочого простору, тому частина цієї сторінки може не працювати.",
+          "networkBlockedNotice_other": "Заблоковано {{count}} запиту до {{hosts}}. Попередній перегляд завантажує лише файли робочого простору, тому частина цієї сторінки може не працювати.",
+          "openInSystemBrowser": "Відкрити в системному браузері"
         },
         "LargeDiffLoadPrompt": {
           "a0af0198aa": "Великі різниці (diff) типово не відображаються.",
@@ -22139,7 +22188,6 @@
           "2faecab10b": "Запустити зараз",
           "13118faadf": "Невідомий проєкт",
           "73f630b49d": "Скасувати",
-          "1e2e41392f": "Більше не запитувати",
           "19a6e30eae": "Оновити автоматизації",
           "77c2778945": "Автоматизації",
           "e1bf9b1512": "Робочий простір недоступний.",
@@ -22162,8 +22210,6 @@
           "2430fecf53": "Перш ніж зберегти, виберіть місце запуску та введіть запит (prompt).",
           "376631ef2b": "Відновити",
           "b457436d6a": "Призупинити",
-          "8500baacb4": "зовнішнє джерело",
-          "36f71740a7": "Вибраний робочий простір",
           "cd8397cc32": "Новий робочий простір для кожного запуску",
           "paused": "Призупинено",
           "missingWorkspace": "Робочий простір відсутній",
@@ -22182,8 +22228,8 @@
           "tableLastRun": "Останній запуск",
           "ownerChanged": "Ця автоматизація змінила хост. Оновіть дані та спробуйте ще раз.",
           "setupSkippedChanged": "Налаштування не виконано: у гілці цього запуску команди налаштування в orca.yaml відрізняються від схвалених під час збереження автоматизації. Збережіть автоматизацію ще раз, щоб перевірити поточні команди.",
-          "deleteAutomationDescription": "Видалити <name/> та історію запусків. Робочі простори, створені попередніми запусками, не буде видалено.",
-          "deleteExternalAutomationDescription": "Видалити <name/> з <provider/> на <host/>.",
+          "deleteAutomationDescription": "Історію запусків також буде видалено. Робочі простори залишаться.",
+          "deleteExternalAutomationDescription": "Із {{provider}} на {{host}} · {{schedule}}",
           "runUsageSummaryTokens_one": "Орієнтовно {{cost}} · {{tokens}} токен",
           "runUsageSummaryTokens_other": "Орієнтовно {{cost}} · {{tokens}} токена",
           "runUsageSummaryTokens_few": "Орієнтовно {{cost}} · {{tokens}} токени",
@@ -22565,7 +22611,14 @@
         },
         "automationTargetAvailability": {
           "hostMismatch": "Збережений хост запуску більше не відповідає цьому налаштуванню проєкту.",
-          "projectSetupNotReady": "Налаштування проєкту на вибраному хості автоматизації: {{setupState}}."
+          "projectSetupNotReady": "Налаштування проєкту на вибраному хості автоматизації: {{setupState}}.",
+          "missingProject": "Цільовий проєкт більше недоступний.",
+          "missingWorkspace": "Цільовий робочий простір більше недоступний.",
+          "connectSshHost": "Підключіться до цього хоста SSH, перш ніж запускати вручну.",
+          "sshHostConnecting": "Підключення до цього хоста SSH ще триває.",
+          "checkingRemoteServer": "Перевірка вибраного віддаленого сервера перед запуском уручну.",
+          "reconnectRemoteServer": "Повторно підключіться до цього віддаленого сервера, перш ніж запускати вручну.",
+          "remoteServerNotReady": "Вибраний віддалений сервер ще не готовий запускати автоматизації."
         },
         "launchSettings": {
           "needsFreshSession": "Параметри запуску агента потребують нового сеансу для кожного запуску."
@@ -23616,69 +23669,37 @@
         "resuming_other": "Відновлюється {{count}} агента…",
         "resuming_few": "Відновлюються {{count}} агенти…",
         "resuming_many": "Відновлюються {{count}} агентів…",
-        "stoppedOn_one": "{{count}} агент зупинився на {{machine}}.",
-        "stoppedOn_other": "{{count}} агента зупинилося на {{machine}}.",
-        "stoppedOn_few": "{{count}} агенти зупинилися на {{machine}}.",
-        "stoppedOn_many": "{{count}} агентів зупинилося на {{machine}}.",
-        "stoppedUpdate_one": "{{count}} агент зупинився під час оновлення Orca.",
-        "stoppedUpdate_other": "{{count}} агента зупинилося під час оновлення Orca.",
-        "stoppedUpdate_few": "{{count}} агенти зупинилися під час оновлення Orca.",
-        "stoppedUpdate_many": "{{count}} агентів зупинилося під час оновлення Orca.",
-        "stoppedRestart_one": "{{count}} агент зупинився, коли Orca закрилася.",
-        "stoppedRestart_other": "{{count}} агента зупинилося, коли Orca закрилася.",
-        "stoppedRestart_few": "{{count}} агенти зупинилися, коли Orca закрилася.",
-        "stoppedRestart_many": "{{count}} агентів зупинилося, коли Orca закрилася.",
-        "promptsNotResent": "Відновлення не надсилатиме ваші запити повторно.",
         "resume": "Відновити",
-        "details": "Подробиці",
         "close": "Закрити",
         "listLabel": "Агенти",
         "untitled": "Агент без назви",
-        "resumedAutomatically": "Відновлено автоматично.",
-        "changeInSettings": "Змінити в Налаштуваннях",
         "dismissAll": "Відхилити все",
-        "open": "Відкрити",
-        "dismiss": "Відхилити",
         "retry": "Спробувати ще раз",
-        "stateResumed": "Відновлено",
-        "stateNeedsYou": "Чекає на вас",
-        "stateResuming": "Відновлюється",
         "stateStopped": "Зупинено",
         "resumingOne": "Відновлення {{name}}…",
         "failedOne": "Не вдалося відновити {{name}}",
-        "failedSome_one": "Не вдалося відновити: {{count}}/{{total}}",
-        "failedSome_other": "Не вдалося відновити: {{count}}/{{total}}",
-        "failedSome_few": "Не вдалося відновити: {{count}}/{{total}}",
-        "failedSome_many": "Не вдалося відновити: {{count}}/{{total}}",
         "resumedOne": "Відновлено {{name}}",
-        "resumedMany_one": "Відновлено {{count}} агента",
-        "resumedMany_other": "Відновлено {{count}} агента",
-        "resumedMany_few": "Відновлено {{count}} агентів",
-        "resumedMany_many": "Відновлено {{count}} агентів",
         "needYou_one": "{{count}} чекає на вас",
         "needYou_other": "{{count}} чекають на вас",
         "needYou_few": "{{count}} чекають на вас",
         "needYou_many": "{{count}} чекають на вас",
-        "resumedCount_one": "Відновлено: {{count}}",
-        "resumedCount_other": "Відновлено: {{count}}",
-        "resumedCount_few": "Відновлено: {{count}}",
-        "resumedCount_many": "Відновлено: {{count}}",
-        "groupNeedsYou_one": "Потребує вас · {{count}}",
-        "groupNeedsYou_few": "Потребують вас · {{count}}",
-        "groupNeedsYou_many": "Потребують вас · {{count}}",
-        "groupNeedsYou_other": "Потребують вас · {{count}}",
-        "groupResuming_one": "Відновлюється · {{count}}",
-        "groupResuming_few": "Відновлюються · {{count}}",
-        "groupResuming_many": "Відновлюються · {{count}}",
-        "groupResuming_other": "Відновлюються · {{count}}",
-        "groupStopped_one": "Зупинено · {{count}}",
-        "groupStopped_few": "Зупинено · {{count}}",
-        "groupStopped_many": "Зупинено · {{count}}",
-        "groupStopped_other": "Зупинено · {{count}}",
-        "didntResumeOn_one": "{{count}} агент не відновив роботу на {{machine}}.",
-        "didntResumeOn_few": "{{count}} агенти не відновили роботу на {{machine}}.",
-        "didntResumeOn_many": "{{count}} агентів не відновили роботу на {{machine}}.",
-        "didntResumeOn_other": "{{count}} агента не відновили роботу на {{machine}}."
+        "stopped_one": "Зупинено агентів: {{count}}",
+        "stopped_other": "Зупинено агентів: {{count}}",
+        "stopped_few": "Зупинено агентів: {{count}}",
+        "stopped_many": "Зупинено агентів: {{count}}",
+        "agentsResumed_one": "Відновлено агентів: {{count}}",
+        "agentsResumed_other": "Відновлено агентів: {{count}}",
+        "agentsResumed_few": "Відновлено агентів: {{count}}",
+        "agentsResumed_many": "Відновлено агентів: {{count}}",
+        "showAll": "Показати всі ({{total}})",
+        "waitingApproval_one": "{{count}} очікує схвалення",
+        "waitingApproval_other": "{{count}} очікують схвалення",
+        "waitingApproval_few": "{{count}} очікують схвалення",
+        "waitingApproval_many": "{{count}} очікують схвалення",
+        "failedCount_one": "Не відновлено агентів: {{count}}",
+        "failedCount_other": "Не відновлено агентів: {{count}}",
+        "failedCount_few": "Не відновлено агентів: {{count}}",
+        "failedCount_many": "Не відновлено агентів: {{count}}"
       },
       "RunTargetCombobox": {
         "noWslDistros": "Дистрибутиви WSL не знайдено",
@@ -24019,6 +24040,10 @@
         "userMessage": "Виправ нестабільний тест завантаження",
         "agentMessage": "Знайшов. Таймер повторної спроби не було замоканo.",
         "cliReady": "CLI {{agent}} готовий."
+      },
+      "wslHost": {
+        "title": "Працюєте в WSL?",
+        "description": "Додайте свій дистрибутив як хост. Тоді Git, файли й термінали працюватимуть усередині дистрибутива."
       }
     },
     "jiraIssueAssigneeField": {
@@ -24371,6 +24396,7 @@
         "modelFallback": "Claude змінив модель: {{from}} → {{to}}.",
         "forkedFrom": "Відгалужено від",
         "forkedFromUnknown": "Відгалужено від іншого чату",
+        "forkedFromSchedules": "Заплановані завдання залишилися в початковому чаті.",
         "antigravityOutdated": "Ваш Antigravity CLI старіший за 1.5.15. Фоновий субагент може бути зупинений, коли цей чат простоює, а завершена фонова команда може не з’явитися до вашого наступного повідомлення. Виконайте «agy update» і почніть новий чат.",
         "antigravityUpdated": "Antigravity CLI оновлено. Почніть новий чат, щоб використовувати нову версію.",
         "orcaStopReboot": "{{machine}} перезапустився, поки тривала ця відповідь.",
@@ -25058,7 +25084,6 @@
         "prompt": "Запит",
         "result": "Результат",
         "close": "Закрити",
-        "needsYou": "Потрібна ваша відповідь",
         "agentNeedsYou": "{{name}} чекає на вашу відповідь",
         "mainNeedsYou": "Основний агент чекає на вашу відповідь",
         "show": "Показати",
@@ -25067,7 +25092,9 @@
         },
         "loadingSteps": "Завантаження кроків…",
         "earlierSteps": "Раніші кроки не показано",
-        "stepsUnread": "Не вдалося прочитати кроки"
+        "stepsUnread": "Не вдалося прочитати кроки",
+        "readOnly": "Лише читання",
+        "readOnlyReason": "Субагенту не можна надсилати повідомлення"
       },
       "rewind": {
         "unsupported": "У цьому чаті не можна повернутися до попереднього повідомлення.",
@@ -25094,6 +25121,8 @@
         "restoreFilesLabel": "Також відкотити файли робочого простору",
         "restoreFilesDescription": "Скасовує і зміни файлів, зроблені агентом, і ручні зміни, внесені після цього кроку.",
         "checkingSnapshot": "Перевірка знімка файлів...",
+        "folderUnverified": "Orca не вдалося перевірити, куди вказує цей диск. Нічого не змінено. Спробуйте ще раз. Якщо це повторюється, перезапустіть або оновіть Orca.",
+        "folderChanged": "Orca не може підтвердити, що ця літера диска досі вказує на папку, в якій було зроблено знімок. Нічого не змінено.",
         "checkpointUnavailable": "Знімок файлів для цього повідомлення більше недоступний. Нічого не змінено.",
         "workspaceBusy": "У цьому робочому просторі активний інший чат. Спершу зупиніть його, щоб відкотити файли, або залиште зміни файлів.",
         "gitIndexLocked": "Git у цьому робочому просторі зайнятий (утримується .git/index.lock). Дочекайтеся завершення іншої операції Git і спробуйте ще раз.",
@@ -25102,8 +25131,11 @@
         "unavailableWorkspaceBusy": "У цьому робочому просторі активний інший чат. Спершу зупиніть його, щоб відкотити файли.",
         "unavailableCaptureFailed": "Не вдалося зберегти знімок файлів для цього повідомлення.",
         "unavailableNoCheckpoint": "Для цього повідомлення не збережено знімка файлів.",
+        "unavailableFolderUnverified": "Orca не вдалося перевірити, куди вказує цей диск. Спробуйте ще раз. Якщо це повторюється, перезапустіть або оновіть Orca.",
+        "unavailableFolderChanged": "Orca не може підтвердити, що ця літера диска досі вказує на папку, в якій було зроблено знімок.",
         "unavailableExpired": "Знімок файлів для цього повідомлення більше недоступний.",
         "filesRestoreFailedAfterRewind": "Чат відкочено, але файли робочого простору відновити не вдалося. Зміни файлів на диску збережено.",
+        "filesPartlyRestored": "Чат повернуто до вибраного повідомлення, але файли в {{folder}} могли відновитися лише частково. Резервну копію попередніх файлів збережено в {{backupDir}}.",
         "filesRestorePartialAfterRewind": "Чат відкочено, але відновлення файлів робочого простору й відкат не завершилися належним чином. Резервну копію попередніх файлів збережено на диску."
       },
       "drop": {
@@ -25197,7 +25229,8 @@
         "unverifiable": "Не вдалося перевірити {{value0}}: {{value1}}",
         "unresolved": "Не вдалося знайти {{value0}} у цьому робочому просторі",
         "folderUnavailable": "Цей комп’ютер не може відкрити папку {{value0}}",
-        "orcaBrowserFailed": "Не вдалося відкрити {{value0}} у браузері Orca"
+        "orcaBrowserFailed": "Не вдалося відкрити {{value0}} у браузері Orca",
+        "movedProjectUnavailable": "Проєкт {{project}} перенесено до {{distro}}, але Orca не може знайти його там."
       },
       "contextUsage": {
         "label": "Контекст: {{used}} з {{window}} токенів, використано {{percent}}%",
@@ -25280,6 +25313,10 @@
         "imageCount_many": "{{count}} зображень",
         "queued": "У черзі",
         "clearAll": "Очистити все",
+        "autoResumes": "відновиться автоматично",
+        "waitsForLimit": "очікує скидання ліміту",
+        "pausedStopped": "зупинено",
+        "pausedFailed": "помилка",
         "editReturned": "Ваш текст у полі чату.",
         "commandsUnsupported": "Команди не можна зберегти в повідомленні з черги.",
         "imageCount": "Зображень: {{count}}",
@@ -25294,7 +25331,11 @@
         "tooLongToSave": "Задовге, щоб зберегти. Скоротіть.",
         "tooLongToSaveQuoted": "Задовге, щоб зберегти. Скоротіть або приберіть цитату.",
         "sendAll": "Надіслати все",
-        "switchesTo": "Перемикається на {{agent}}"
+        "switchesTo": "Перемикається на {{agent}}",
+        "stopCommands": "Зупинити всі команди й перемкнути чат на агента {{agent}}",
+        "stopCommandsTitle": "Зупинити всі фонові команди {{from}}, щоб цей чат можна було перемкнути на агента {{agent}}?",
+        "stopCommandsWarning": "Буде зупинено кожну команду, що працюватиме, коли Codex обробить запит, навіть ті, що почалися після вашого підтвердження. Сервери розробки можуть зупинитися й не перезапустяться самі. Ваше повідомлення залишиться в черзі.",
+        "stopCommandsConfirm": "Зупинити всі команди"
       },
       "thought": "Міркування",
       "thoughtForDuration": "Міркування: {{duration}}",
@@ -25320,7 +25361,10 @@
         "startFailed": "Не вдалося запустити {{distro}}. Перевірте його в розділі «Налаштування → Віддалені сервери Orca».",
         "unverifiable": "Orca не вдалося перевірити, чи запущено {{distro}}",
         "startToSend": "Запустіть {{distro}}, щоб надіслати.",
-        "startDistro": "Запустити {{distro}}"
+        "startToLoad": "Запустіть {{distro}}, щоб завантажити",
+        "startDistro": "Запустити {{distro}}",
+        "startFailedTitle": "Не вдалося запустити {{distro}}",
+        "startFailedNext": "Перевірте його в розділі «Налаштування → Віддалені сервери Orca»."
       },
       "interruptedContinue": {
         "continue": "Продовжити",
@@ -26615,6 +26659,10 @@
           "budgetLimited": "досягнуто бюджету",
           "complete": "досягнута"
         }
+      },
+      "movedProjectChat": {
+        "text": "Цей проєкт перенесено на хост {{distro}}, тому нові чати починаються там.",
+        "open": "Новий чат там"
       }
     },
     "tab": {
@@ -26771,6 +26819,7 @@
           "uncommittedFiles_many": "{{count}} незакомічених файлів",
           "couldntCheck": "Не вдалося перевірити наявність змін",
           "unreachableReconnectOnly": "Не вдається з’єднатися з {{host}}. Підключіться знову, щоб видалити.",
+          "wslNotRunning": "{{distro}} не запущено, тому стан Git не перевірявся.",
           "wslStopped": "Не вдається перевірити стан Git, доки дистрибутив WSL недоступний."
         },
         "group": {
@@ -26847,6 +26896,10 @@
           "discarded_other": "Незбережені зміни в {{count}} файлу буде відкинуто:",
           "discarded_few": "Незбережені зміни в {{count}} файлах буде відкинуто:",
           "discarded_many": "Незбережені зміни в {{count}} файлах буде відкинуто:",
+          "discardedWithServer_one": "Незбережені зміни в {{count}} файлі на цьому хості буде відхилено.",
+          "discardedWithServer_other": "Незбережені зміни у файлах на цьому хості ({{count}}) буде відхилено.",
+          "discardedWithServer_few": "Незбережені зміни у {{count}} файлах на цьому хості буде відхилено.",
+          "discardedWithServer_many": "Незбережені зміни у {{count}} файлах на цьому хості буде відхилено.",
           "moreFiles": "та ще {{value}}",
           "blocked_one": "Спочатку збережіть або закрийте {{count}} незбережений файл у {{name}}",
           "blocked_other": "Спочатку збережіть або закрийте {{count}} незбереженого файлу в {{name}}",
@@ -26858,6 +26911,10 @@
           "closedToast_many": "Закрито {{count}} файлів із незбереженими змінами з {{workspace}}",
           "reopen": "Відкрити знову",
           "reopenFailed": "Деякі файли не вдалося відкрити знову. Відкрийте робочий простір і спробуйте «Відкрити знову» ще раз.",
+          "tooLargeToKeep_one": "{{count}} файл завеликий, щоб зберегтися після закриття цього повідомлення. Відкрийте його знову зараз.",
+          "tooLargeToKeep_other": "Файли ({{count}}) завеликі, щоб зберегтися після закриття цього повідомлення. Відкрийте їх знову зараз.",
+          "tooLargeToKeep_few": "{{count}} файли завеликі, щоб зберегтися після закриття цього повідомлення. Відкрийте їх знову зараз.",
+          "tooLargeToKeep_many": "{{count}} файлів завеликі, щоб зберегтися після закриття цього повідомлення. Відкрийте їх знову зараз.",
           "line_one": "Незбережені зміни в {{count}} файлі буде відкинуто: {{files}}",
           "line_other": "Незбережені зміни в {{count}} файлу буде відкинуто: {{files}}",
           "line_few": "Незбережені зміни в {{count}} файлах буде відкинуто: {{files}}",
@@ -27492,6 +27549,7 @@
           "unpushedCommits": "Коміти, не надіслані (push)",
           "ignoredFiles": "Ігноровані файли",
           "gitUnknown": "Не вдалося прочитати стан Git",
+          "wslStopped": "Дистрибутив WSL не запущено",
           "archiveUnavailable": "Архівація недоступна",
           "archiveScript": "Є скрипт архівації",
           "removing": "Уже видаляється",
@@ -28862,6 +28920,8 @@
       },
       "syncRequiresReview": "Синхронізацію зупинено. Перед надсиланням перегляньте гілки, що розійшлися.",
       "syncRemoteMoved": "Не вдалося синхронізувати — під час синхронізації віддалений репозиторій змінився. Спробуйте ще раз.",
+      "networkError": "Помилка мережі. Перевірте з’єднання.",
+      "noUpstream": "У гілки немає віддаленої гілки відстеження. Спершу опублікуйте гілку.",
       "forcePushRejected": "Примусове надсилання відхилено — віддалений репозиторій змінився після останнього отримання змін. Спочатку отримайте зміни (fetch), а потім спробуйте ще раз.",
       "pushRejected": "Надсилання відхилено — у віддаленому репозиторії є зміни. Спочатку отримайте їх (pull), а потім спробуйте ще раз.",
       "untrackedFilesBlocked": {
@@ -29164,7 +29224,8 @@
     "delete": "Видалити",
     "close": "Закрити",
     "save": "Зберегти",
-    "undo": "Скасувати дію"
+    "undo": "Скасувати дію",
+    "deleteNamed": "Видалити «{{name}}»?"
   },
   "terminal": {
     "recentImages": {
@@ -31171,7 +31232,8 @@
       "notWindowsDrive": "Одна з папок цього проєкту розташована не на диску Windows.",
       "gitMissing": "Git для Windows не встановлено. Установіть його з git-scm.com, потім спробуйте ще раз.",
       "wslWorktrees": "Git у WSL створив ці робочі простори, а Git для Windows не може їх прочитати: {{paths}}. Виберіть «Виправити», щоб указати для них шляхи Windows (тоді git у терміналах WSL не зможе їх використовувати, як і робочі простори, створені Git для Windows), прибрати їх або залишити цей проєкт на Git у WSL.",
-      "worktreeFolder": "Нові робочі простори цього проєкту налаштовано на розміщення всередині WSL. Спершу виберіть папку на диску Windows у налаштуваннях цього проєкту."
+      "worktreeFolder": "Нові робочі простори цього проєкту налаштовано на розміщення всередині WSL. Спершу виберіть папку на диску Windows у налаштуваннях цього проєкту.",
+      "worktreeLinksUnreadable": "Orca не вдалося прочитати записи worktree цього репозиторію за шляхом {{path}}, тому перетворення не виконано. Перевірте, чи доступна папка, і спробуйте ще раз."
     },
     "legacyDescription": "Orca запускає Git для цього проєкту у Windows, окрім команд робочого простору, які виконуються в {{distro}}. Виберіть один Git для всього; термінали й агенти залишаються в {{distro}}.",
     "useWslGit": "Використовувати Git у WSL"
@@ -31182,11 +31244,11 @@
     "global": {
       "title": "Запускати нові проєкти на дисках Windows у Windows",
       "why": "Нові проєкти, які ви додаєте на диск Windows (наприклад, C:\\), за замовчуванням запускаються у WSL. Orca припиняє підтримку цього, тому «Використати Windows» робить так, що нові проєкти на дисках Windows запускаються у Windows, де агентам може знадобитися повторний вхід.",
-      "unaffected": "Наявні проєкти зберігають середовище виконання, яке використовують зараз. Проєкти всередині WSL (\\\\wsl.localhost) це не стосується.",
       "useWindows": "Використовувати Windows",
       "dontAskAgain": "Більше не питати",
       "movedWorkspace": "Агенти в робочому просторі {{name}} у {{from}} запускатимуться з налаштуваннями {{to}}; його термінали й надалі запускаються у {{from}}.",
-      "movedWorkspaceFix": "Якщо ви цього не хочете, спершу вкажіть для проєкту Windows або його власний дистрибутив у Налаштуваннях."
+      "movedWorkspaceFix": "Якщо ви цього не хочете, спершу вкажіть для проєкту Windows або його власний дистрибутив у Налаштуваннях.",
+      "existingKeep": "Наявні проєкти й надалі використовуватимуть поточне середовище виконання."
     },
     "project": {
       "title": "Запускати {{name}} у Windows",
@@ -31496,6 +31558,7 @@
       "hostRow": "Перенести проєкти з цього дистрибутива…",
       "projectMenu": "Перенести на хост {{distro}}…",
       "hostRowOfferMove": "Перенести проєкти…",
+      "seeWhyNot": "Дізнатися, чому його не можна перенести…",
       "hostRowOffer_one": "{{count}} проєкт відкриває файли цього дистрибутива з Windows.",
       "hostRowOffer_few": "{{count}} проєкти відкривають файли цього дистрибутива з Windows.",
       "hostRowOffer_many": "{{count}} проєктів відкривають файли цього дистрибутива з Windows.",
@@ -31525,7 +31588,8 @@
       "changed": "Перенесено раніше, а потім змінено тут старішою версією Orca. Повторно не переноситься.",
       "chatsStay": "Наявні чати залишаться на цьому комп’ютері. Нові чати в цьому проєкті запускатимуться на хості WSL.",
       "browserLoginsConflict": "Входи в браузері не перенесуться, оскільки профіль браузера на хості вже використовується. Після перенесення увійдіть знову у вкладках браузера на хості.",
-      "browserLoginsNotCarried": "Входи в браузері не перенесуться на цей хост. Після перенесення увійдіть знову в його вкладках браузера."
+      "browserLoginsNotCarried": "Входи в браузері не перенесуться на цей хост. Після перенесення увійдіть знову в його вкладках браузера.",
+      "relayedPhones": "Телефони, підключені через інший комп’ютер, не бачитимуть ці проєкти після перенесення."
     },
     "cancel": "Скасувати",
     "progress": {
@@ -31552,6 +31616,7 @@
       "automationsPendingMany": "Автоматизації ({{n}}) поки вимкнено на хості. Orca і далі надсилає хосту запити, щоб знову їх увімкнути.",
       "reset": "Перенесення зупинено, і все повернуто як було. Проєкти працюють на цьому комп’ютері, як і раніше; призупинені термінали запустяться знову, коли ви їх відкриєте.",
       "resetReason": "Причина зупинки: {{detail}}",
+      "resetHostNotProven": "Сервер Orca в {{distro}} не зміг підтвердити, що працює в цьому дистрибутиві. Закрийте й знову відкрийте Orca, потім підключіть хост {{distro}} у Налаштуваннях. Якщо для хоста доступна кнопка «Перезапустити як хост WSL», виберіть її. Потім спробуйте ще раз.",
       "waiting": "Можливо, перенесення дійшло до хоста {{distro}}, але хост не відповідає. Доки він не відповість, ці проєкти тут доступні лише для читання. Підключіть хост у Налаштуваннях, потім знову відкрийте це вікно й почніть перенесення: Orca спершу завершить або відмінить поточне.",
       "reloading": "Перезавантаження…",
       "reload": "Перезавантажити зараз",
@@ -31585,6 +31650,7 @@
       "hostUpdateRequired": "На хості {{distro}} працює старіша версія Orca. Оновіть її в Налаштуваннях і спробуйте ще раз.",
       "hostLaunchUnproven": "Сервер Orca в {{distro}} працює на цій версії Orca, але не може прийняти ці проєкти, тому оновлення не допоможе. Можливо, його запущено не через хости WSL, наприклад через хост SSH. Приберіть хост {{distro}} у Налаштуваннях, потім додайте його знову.",
       "hostNotWslLaunched": "Сервер Orca в {{distro}} запущено не як хост WSL (зазвичай його запускає хост SSH для цього дистрибутива), тому він не може прийняти ці проєкти. Оновлення не допоможе. Виберіть «Перезапустити як хост WSL» для хоста {{distro}} у Налаштуваннях, потім спробуйте ще раз.",
+      "hostDistroIdUnproven": "Сервер Orca в {{distro}} запущено без ідентифікатора, який Windows надає цьому дистрибутиву, тому він не може прийняти ці проєкти. Виберіть «Перезапустити як хост WSL» для хоста {{distro}} у Налаштуваннях, потім спробуйте ще раз.",
       "terminalsBlocked": "Деякі термінали, агенти або автоматизації в цих проєктах зайняті. Нічого не перенесено.",
       "exportIncomplete": "Деякі збережені дані в цих проєктах поки не можна перенести, тому нічого не перенесено:",
       "exportIncompletePreview": "Деякі збережені дані в цих проєктах поки не можна перенести:",
@@ -31602,11 +31668,16 @@
       "unknownTerminalService": "Нічого не переміщено, бо Orca не може визначити, чи досі працює інша версія її служби терміналів. Спробуйте ще раз за хвилину. Якщо це повторюється, перезавантажте комп’ютер.",
       "scopeChanged": "Під час підготовки до перенесення проєкт змінився, тому нічого не перенесено. Перевірте проєкти та спробуйте ще раз.",
       "cancelled": "Перенесення скасовано. Нічого не перенесено.",
+      "earlierMoveWaitsForText": "Це перенесення не почалося. Orca ще завершує попереднє перенесення до {{distro}}, яке чекає на незбережені зміни у файлах нижче. Збережіть або скасуйте ці зміни й спробуйте ще раз. Якщо файл не відкрито, знову відкрийте подання змін, де ви його редагували, наприклад «Усі зміни». Перезапуск Orca теж завершить попереднє перенесення, але ці зміни можуть бути втрачені.",
+      "cancelledAfterPause": "Перенесення скасовано. Нічого не перенесено. Призупинені термінали знову запустяться, коли ви їх відкриєте.",
       "finishedEarlierMove": "Orca спершу завершила попереднє перенесення в {{distro}}. Перезавантажте вікно, а потім почніть це перенесення знову.",
       "mappedDriveUnverifiable": "Orca не вдалося перевірити літеру диска, на якому збережено деякі проєкти. Переконайтеся, що диск підключено, потім спробуйте ще раз.",
       "nothingMovable": "Жоден із цих проєктів поки не можна перемістити на хост {{distro}}. Для кожного вказано причину.",
-      "unsavedTextNotKept": "Нічого не перенесено, бо під час перенесення не вдалося б зберегти незбережені зміни в цих файлах. Збережіть або закрийте їх і спробуйте ще раз:",
-      "windowNotSaved": "Нічого не перенесено, бо вікно Orca не встигло зберегти незбережений текст. Спробуйте ще раз."
+      "unsavedTextNotKept": "Нічого не перенесено, бо під час перенесення не вдалося б зберегти незбережені зміни у файлах нижче. Збережіть або скасуйте ці зміни й спробуйте ще раз. Якщо файл не відкрито, знову відкрийте подання змін, де ви його редагували, наприклад «Усі зміни». Після перезапуску Orca перенесення теж стане можливим, але ці зміни можуть бути втрачені.",
+      "windowNotSaved": "Нічого не перенесено, бо вікно Orca не встигло зберегти незбережений текст. Спробуйте ще раз.",
+      "windowNotPaused": "Нічого не перенесено, бо Orca не вдалося призупинити власне вікно «{{window}}». Спробуйте ще раз. Якщо це повторюється, спершу закрийте це вікно.",
+      "distroReplaced": "{{distro}} було замінено, відновлено або імпортовано заново відтоді, як Orca востаннє його використовувала, тому нічого не перенесено. Щоб продовжити роботу з ним у поточному вигляді, виберіть «Перенести на хост» для хоста {{distro}} у Налаштуваннях.",
+      "distroUnverified": "Orca не вдалося перевірити у Windows, чи {{distro}} досі той самий дистрибутив, тому нічого не перенесено. Спробуйте ще раз."
     },
     "step": {
       "preparing": "Підготовка",
@@ -31656,8 +31727,12 @@
       "mappedDriveUnverifiable": "Orca не вдалося зараз перевірити, куди вказує літера його диска. Відкрийте диск у Провіднику, щоб Windows повторно підключила його, а потім виберіть «Перевірити ще раз».",
       "hostPathConflict": "Його папка вже є іншим проєктом на хості WSL, тому він залишається на цьому комп’ютері. Приберіть один із них і натисніть «Перевірити знову».",
       "movePathDuplicate": "Інший проєкт у цьому перенесенні використовує ту саму папку, тому він залишається на цьому комп’ютері. Приберіть один із них і натисніть «Перевірити знову».",
+      "savedStateBlocked": "Orca поки не може перенести частину його збережених даних, тому він залишається на цьому комп’ютері.",
+      "sharedAutomationBlocked": "Він має спільну автоматизацію з іншим проєктом, а Orca поки не може перенести частину їхніх збережених даних, тому обидва залишаються на цьому комп’ютері.",
+      "savedStateClash": "Його збережені дані конфліктують з іншим проєктом у цьому перенесенні, тому він залишається на цьому комп’ютері.",
       "outsideWorkspaceTabsMore": "Він має відкриті вкладки в папках, недоступних цьому дистрибутиву ({{paths}} і ще {{more}}). Підключіть їхні диски в WSL або закрийте термінали, файли та вкладки браузера в цих робочих просторах, потім натисніть «Перевірити знову». Чати можна залишити відкритими.",
-      "outsideWorkspaceTabs": "Він має відкриті вкладки в папці, недоступній цьому дистрибутиву ({{paths}}). Підключіть її диск у WSL або закрийте там термінали, файли та вкладки браузера, потім натисніть «Перевірити знову». Чати можна залишити відкритими."
+      "outsideWorkspaceTabs": "Він має відкриті вкладки в місцях, недоступних цьому дистрибутиву ({{paths}}). Для кожної папки підключіть її диск у WSL або закрийте там термінали, файли й вкладки браузера. Потім виберіть «Перевірити ще раз». Чати можна залишити відкритими.",
+      "folderNotInDistro": "Його папки немає в цьому дистрибутиві, тому він залишається на цьому комп’ютері."
     },
     "reloadToast": {
       "title": "Перезавантажте, щоб завершити перенесення"
@@ -31672,7 +31747,6 @@
       "moveToHost": "Перенести на хост",
       "removeHost": "Прибрати хост…",
       "distroGone": "{{distro}} більше не встановлено, тож проєкти, перенесені на його хост, не відкриваються. Приберіть хост, щоб прибрати їх з Orca, або встановіть {{distro}} знову, щоб перенести їх на новий хост.",
-      "distroReplaced": "{{distro}} було замінено або відновлено після перенесення ваших проєктів. Перенесіть їх на його хост або приберіть хост з Orca. У дистрибутиві нічого не видаляється.",
       "distroReplacedConnectFailed": "Не вдалося підключитися до хоста {{distro}}: {{error}}",
       "distroReplacedUnreachable": "Не вдалося зв’язатися з {{distro}}. Запустіть його, а потім знову виберіть «Перенести на хост».",
       "notFoundOne": "1 проєкт не знайдено в новому {{distro}}: {{names}}",
@@ -31712,6 +31786,24 @@
       "autoMovedNoticeOk": "OK",
       "autoStoppedNotice": "Orca припинила автоматично переносити ваші проєкти {{distro}}.",
       "autoStoppedNoticeDetail": "Перевірте хост {{distro}} у Налаштуваннях, потім виберіть «Перевірити знову».",
+      "autoMovedNoticeBlockedNamed_one": "{{count}} проєкт залишився на цьому комп’ютері, бо Orca поки не може перенести частину його збережених даних: {{names}}. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeBlockedNamed_few": "{{count}} проєкти залишилися на цьому комп’ютері, бо Orca поки не може перенести частину їхніх збережених даних: {{names}}. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeBlockedNamed_many": "{{count}} проєктів залишилося на цьому комп’ютері, бо Orca поки не може перенести частину їхніх збережених даних: {{names}}. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeBlockedNamed_other": "{{count}} проєкту залишилися на цьому комп’ютері, бо Orca поки не може перенести частину їхніх збережених даних: {{names}}. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeBlocked_one": "{{count}} проєкт залишився на цьому комп’ютері, бо Orca поки не може перенести частину його збережених даних. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeBlocked_few": "{{count}} проєкти залишилися на цьому комп’ютері, бо Orca поки не може перенести частину їхніх збережених даних. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeBlocked_many": "{{count}} проєктів залишилося на цьому комп’ютері, бо Orca поки не може перенести частину їхніх збережених даних. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeBlocked_other": "{{count}} проєкту залишилися на цьому комп’ютері, бо Orca поки не може перенести частину їхніх збережених даних. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeUnlisted_one": "Ще {{count}} проєкт також залишився на цьому комп’ютері. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeUnlisted_few": "Ще {{count}} проєкти також залишилися на цьому комп’ютері. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeUnlisted_many": "Ще {{count}} проєктів також залишилося на цьому комп’ютері. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "autoMovedNoticeUnlisted_other": "Ще {{count}} проєкту також залишилися на цьому комп’ютері. Причину вказано в розділі «Перенести проєкти» для хоста {{distro}} у Налаштуваннях.",
+      "pausedStep": {
+        "exportIncomplete": "Щоб дізнатися, що утримує їх тут, виберіть «Перенести проєкти з цього дистрибутива» в меню хоста {{distro}} у Налаштуваннях.",
+        "manifestTooLarge": "Закрийте непотрібні вкладки або переносьте менше проєктів за раз: виберіть «Перенести проєкти з цього дистрибутива» в меню хоста {{distro}} у Налаштуваннях."
+      },
+      "earlierMoveWaitsForText": "Попереднє перенесення на хост {{distro}} чекає на незбережені зміни. Збережіть або скасуйте їх. Якщо файл не відкрито, знову відкрийте подання змін, де ви його редагували, наприклад «Усі зміни».",
+      "unsavedTextNotKept": "Нічого не перенесено, бо під час перенесення не вдалося б зберегти частину незбережених змін. Збережіть або скасуйте їх. Якщо файл не відкрито, знову відкрийте подання змін, де ви його редагували, наприклад «Усі зміни».",
       "autoLeftBehindNotice": "Деякі проєкти {{distro}} залишаються на цьому комп’ютері.",
       "autoMovedNoticeSkipped_one": "{{count}} проєкт залишився на цьому комп’ютері, бо його папка вже є проєктом на хості WSL. Приберіть копію, яка вам не потрібна. Щоб натомість зберегти копію з цього комп’ютера, спершу приберіть проєкт на хості {{distro}}, а потім скористайтеся «Перемістити проєкти» для цього хоста в Налаштуваннях.",
       "autoMovedNoticeSkipped_few": "{{count}} проєкти залишилися на цьому комп’ютері, бо їхні папки вже є проєктами на хості WSL. Приберіть копію, яка вам не потрібна. Щоб натомість зберегти копії з цього комп’ютера, спершу приберіть проєкти на хості {{distro}}, а потім скористайтеся «Перемістити проєкти» для цього хоста в Налаштуваннях.",
@@ -31722,7 +31814,9 @@
       "autoMovedNoticeSkippedNamed_many": "{{count}} проєктів залишилися на цьому комп’ютері, бо їхні папки вже є проєктами на хості WSL: {{names}}. Приберіть копію, яка вам не потрібна. Щоб натомість зберегти копії з цього комп’ютера, спершу приберіть проєкти на хості {{distro}}, а потім скористайтеся «Перемістити проєкти» для цього хоста в Налаштуваннях.",
       "autoMovedNoticeSkippedNamed_other": "{{count}} проєкту залишилися на цьому комп’ютері, бо їхні папки вже є проєктами на хості WSL: {{names}}. Приберіть копію, яка вам не потрібна. Щоб натомість зберегти копії з цього комп’ютера, спершу приберіть проєкти на хості {{distro}}, а потім скористайтеся «Перемістити проєкти» для цього хоста в Налаштуваннях.",
       "autoMovedNoticeSkippedNamesMore": "{{names}} і ще {{others}}",
-      "distroReplacedWindowNotSaved": "Нічого не перенесено. Перевірте незбережені зміни в кожному вікні та збережіть копію кожної версії, перш ніж знову спробувати «Перенести на хост»."
+      "distroReplacedWindowNotSaved": "Нічого не перенесено. Перевірте незбережені зміни в кожному вікні та збережіть копію кожної версії, перш ніж знову спробувати «Перенести на хост».",
+      "finishedEarlierMove": "Orca завершила попереднє перенесення на хост {{distro}}. Виберіть «Перевірити ще раз», щоб перенести решту проєктів зараз.",
+      "distroReplacedOrImported": "{{distro}} було замінено, відновлено або імпортовано заново відтоді, як Orca востаннє його використовувала. Якщо це потрібний вам дистрибутив, виберіть «Перенести на хост», і ваші проєкти продовжать працювати там. Якщо ні, прибрайте хост з Orca. У самому дистрибутиві нічого не видаляється."
     },
     "bridgePrompt": {
       "label": "Перенести проєкти на хост {{distro}}",
@@ -31763,7 +31857,9 @@
       "move": "Перенести на хост {{distro}}…",
       "openOnDrive": "Відкрити за шляхом {{drivePath}}…",
       "remove": "Прибрати з Orca…",
-      "refusal": "Проєкти в {{distro}}, відкриті з Windows, офлайн. Перенесіть їх на хост {{distro}} або приберіть з Orca.",
+      "noLongerOpens": "Orca більше не відкриває проєкти WSL з Windows. Ваші файли залишаться на місці.",
+      "finishRemoval": "Orca не вдалося завершити прибирання хоста {{distro}}. Прибрайте його ще раз у налаштуваннях хостів WSL, потім перенесіть цей проєкт.",
+      "refusal": "Проєкти {{distro}}, відкриті з Windows, перебувають офлайн. Перенесіть їх на хост {{distro}} або прибрайте з Orca. Якщо {{distro}} використовує WSL 1, спершу перетворіть його: {{command}}",
       "driveRefusal": "Проєкти на дисках Windows, відкриті через {{distro}}, перебувають офлайн. Відкрийте їх за шляхом на диску Windows або приберіть з Orca.",
       "driveProjectRefusal": "Цей робочий простір розташований у {{distro}}, який Orca більше не відкриває з Windows. Приберіть його з Orca (файли залишаться в {{distro}}) або відкрийте його з термінала WSL.",
       "hostRefusal": "Orca на головному комп’ютері не може відкрити цей робочий простір, доки {{distro}} там недоступний. Приберіть його з Orca на тому комп’ютері.",
@@ -31780,7 +31876,10 @@
       "restart": "Перезапустити Orca",
       "openSettings": "Відкрити налаштування хостів WSL",
       "driveNoPathWhy": "Orca більше не відкриває проєкти на дисках Windows через WSL, а цей проєкт не має шляху на диску Windows, який Orca може відкрити. Ви можете прибрати його з Orca. Ваші файли залишаться на місці.",
-      "folderDriveNoPathWhy": "Orca більше не відкриває папки на дисках Windows через WSL, а ці папки не мають шляху на диску Windows, який Orca може відкрити. Ви можете прибрати ці робочі простори папок з Orca. Ваші файли залишаться на місці."
+      "folderDriveNoPathWhy": "Orca більше не відкриває папки на дисках Windows через WSL, а ці папки не мають шляху на диску Windows, який Orca може відкрити. Ви можете прибрати ці робочі простори папок з Orca. Ваші файли залишаться на місці.",
+      "wsl1CannotMove": "{{distro}} використовує WSL 1, на якому не можна запустити хост Orca. Перетворіть його командою {{command}}, потім знову відкрийте це меню, щоб дізнатися, як використовувати цей проєкт на його хості, або прибрайте проєкт з Orca.",
+      "cannotMoveWhy": "Orca більше не відкриває проєкти WSL з Windows, а цей проєкт у поточному вигляді не можна перенести на хост {{distro}}. Дізнайтеся, чому й що можна зробити, або прибрайте його з Orca. Ваші файли залишаться на місці.",
+      "triesFailed": "Останні спроби перенести проєкти на хост {{distro}} не вдалися."
     },
     "repair": {
       "blockedUnreadable": "{{path}} (Orca не має доступу до його папки)",
@@ -31797,6 +31896,7 @@
       "blockedOtherRepo": "{{path}} (у її папці тепер worktree іншого репозиторію)",
       "blockedWindowsGit": "Кожен worktree має піддаватися виправленню, а ці не піддаються: {{list}}. Для того, чия папка зникла, виконайте git worktree remove --force і додайте його шлях у проєкті з Git для Windows; для решти перевірте git worktree list там само. Потім знову виберіть «Виправити».",
       "blockedWslGit": "Кожен worktree має піддаватися виправленню, а ці не піддаються: {{list}}. Для того, чия папка зникла, виконайте git worktree remove --force і додайте його шлях у проєкті з WSL; для решти перевірте git worktree list там само. Потім знову виберіть «Виправити».",
+      "recordsUnreadable": "Orca не вдалося прочитати записи worktree цього репозиторію за шляхом {{path}}. Перевірте, чи доступна папка, потім знову виберіть «Виправити».",
       "partial": "Деякі посилання worktree виправлено, а ці — ні: {{paths}}. Натисніть «Виправити» ще раз.",
       "done": "Посилання worktree виправлено.",
       "failed": "Orca не вдалося виправити ці worktree. Нічого не видалено. Перевірте їх за допомогою git worktree list і спробуйте ще раз."
@@ -31805,6 +31905,63 @@
       "title": "Завершення перенесення проєкту…",
       "giveBackTitle": "Підготовка проєктів до повторного перенесення…",
       "description": "Незбережений текст не пропаде. За мить ви знову зможете друкувати. Термінали й чати продовжують працювати."
+    },
+    "keptEdits": {
+      "answerNotSaved": "Orca не вдалося зберегти ваш вибір, тому сповіщення залишається. Спробуйте ще раз.",
+      "openFailed": "Деякі зміни не вдалося відкрити. Відкрийте робочий простір і спробуйте ще раз.",
+      "label": "Незбережені зміни, зроблені до перенесення в WSL",
+      "title_one": "Знайдено {{count}} незбережену зміну",
+      "title_few": "Знайдено {{count}} незбережені зміни",
+      "title_many": "Знайдено {{count}} незбережених змін",
+      "title_other": "Знайдено {{count}} незбереженої зміни",
+      "fromProjects": "Зроблено до перенесення в WSL: {{projects}}. Кнопка «Відкрити» додасть кожну як новий файл у її робочому просторі, а якщо він недоступний, у поточному, з назвою за оригіналом. Збережені файли не зміняться.",
+      "fromMove": "Зроблено до перенесення в WSL. Кнопка «Відкрити» додасть кожну як новий файл у її робочому просторі, а якщо він недоступний, у поточному, з назвою за оригіналом. Збережені файли не зміняться.",
+      "openSome": "Відкрити {{n}}",
+      "open": "Відкрити",
+      "later": "Пізніше",
+      "hide": "Більше не показувати",
+      "handedOver_one": "{{count}} зміна тепер у власному робочому просторі на хості WSL. Якщо ви її там не бачите, перезапустіть Orca.",
+      "handedOver_few": "{{count}} зміни тепер у власних робочих просторах на хості WSL. Якщо ви їх там не бачите, перезапустіть Orca.",
+      "handedOver_many": "{{count}} змін тепер у власних робочих просторах на хості WSL. Якщо ви їх там не бачите, перезапустіть Orca.",
+      "handedOver_other": "{{count}} зміни тепер у власних робочих просторах на хості WSL. Якщо ви їх там не бачите, перезапустіть Orca."
+    },
+    "leftOut": {
+      "remove": "Прибрати з цього комп’ютера",
+      "nowOnHost": "Тепер його папка — проєкт на хості {{distro}}.",
+      "removeFolderConfirm": "Це лише прибере {{name}} з Orca на цьому комп’ютері. Його файли залишаться на місці, а скрипт архівації його групи не запуститься.",
+      "adding": "Додавання…",
+      "openChats_one": "{{count}} відкритий чат у цьому проєкті буде закрито.",
+      "openChats_few": "{{count}} відкриті чати в цьому проєкті буде закрито.",
+      "openChats_many": "{{count}} відкритих чатів у цьому проєкті буде закрито.",
+      "openChats_other": "{{count}} відкритого чату в цьому проєкті буде закрито.",
+      "openTerminals_one": "{{count}} відкритий термінал у цьому проєкті буде закрито.",
+      "openTerminals_few": "{{count}} відкриті термінали в цьому проєкті буде закрито.",
+      "openTerminals_many": "{{count}} відкритих терміналів у цьому проєкті буде закрито.",
+      "openTerminals_other": "{{count}} відкритого термінала в цьому проєкті буде закрито.",
+      "addConfirm": "Ту саму папку буде відкрито як новий проєкт на хості {{distro}}, а якщо {{distro}} зупинено, його буде запущено. Чати, історія й автоматизації проєкту залишаться на цьому комп’ютері й не будуть перенесені. Копія тут залишиться, доки ви її не прибрайте, але перенести її на хост уже не можна буде.",
+      "addFolderConfirm": "Ту саму папку буде відкрито як новий проєкт-папку на хості {{distro}}, поза її групою тут, а якщо {{distro}} зупинено, його буде запущено. Чати, історія й автоматизації проєкту залишаться на цьому комп’ютері й не будуть перенесені. Копія тут залишиться, доки ви її не прибрайте.",
+      "removeFailed": "Не вдалося прибрати {{name}} з Orca",
+      "removeLeavesHistory": "На хості {{distro}} нічого не зміниться. Вкладки та історію термінала цієї копії буде прибрано з Orca, а її чати більше не показуватимуться в проєкті. Її автоматизації залишаться в списку, але перестануть запускатися. Нічого з цього не переноситься на хост.",
+      "nowInHostProject": "На хості {{distro}} його папка відкривається в проєкті за шляхом {{path}}.",
+      "outsideFoldersStay": "Його папки поза {{distro}} також не будуть перенесені. Orca залишить їх на диску без змін."
+    },
+    "outside": {
+      "worktreeLocation": "{{folder}} (його налаштування «Розташування worktree»)",
+      "more": "і ще {{count}}",
+      "changeSettingToo": "Змінити лише «Розташування worktree» недостатньо: інші його папки вище теж лежать поза {{distro}}.",
+      "changeSetting": "Змініть «Розташування worktree» в налаштуваннях проєкту на папку всередині {{distro}} або очистьте це поле. Потім перевірте ще раз.",
+      "openSettings": "Відкрити налаштування проєкту"
+    },
+    "stayedWorkspace": {
+      "folderMissingWithText": "Деякі вкладки й незбережені зміни залишаються на цьому комп’ютері. Вони повернуться, коли ця папка стане доступною.",
+      "folderMissing": "Деякі вкладки залишаються на цьому комп’ютері. Вони повернуться, коли ця папка стане доступною.",
+      "hostOutdated": "Деякі вкладки залишаються на цьому комп’ютері, доки хост {{distro}} не буде оновлено.",
+      "notTaken": "Деякі вкладки залишаються на цьому комп’ютері.",
+      "textAtNextStart": "Незбережені зміни в цьому робочому просторі відкриються під час наступного запуску Orca.",
+      "outputKept": "Його вкладки термінала відкриються з новою оболонкою. Їхній попередній вивід залишається на цьому комп’ютері.",
+      "chatsKept": "Його чати — на бічній панелі, у розділі «Перенесено на хости WSL».",
+      "close": "Закрити",
+      "hostHasTabs": "Деякі вкладки залишаються на цьому комп’ютері, бо цей робочий простір має власні вкладки. Щоб перенести його вкладки термінала й браузера, закрийте тут усі вкладки та перезапустіть Orca."
     }
   },
   "automations": {
@@ -31838,7 +31995,7 @@
       "agentInterrupted": "Агент був перерваний до завершення цього запуску.",
       "watchTimedOut": "Orca припинила стежити за цим запуском після 6 год без сигналу про завершення.",
       "wslDistroStopped": "Дистрибутив WSL {{distro}} зупинено, тому цей запуск за розкладом його не запускав. Запустіть дистрибутив або скористайтеся «Запустити зараз»; наступні запуски виконуватимуться, доки він працює.",
-      "wslBridgeOffline": "Проєкти в {{distro}}, відкриті з Windows, офлайн. Перенесіть їх на хост {{distro}} або приберіть з Orca.",
+      "wslBridgeOffline": "Проєкти {{distro}}, відкриті з Windows, перебувають офлайн. Перенесіть їх на хост {{distro}} або прибрайте з Orca. Якщо {{distro}} використовує WSL 1, спершу перетворіть його: {{command}}",
       "wslBridgeOfflineDrive": "Проєкти на дисках Windows, відкриті через {{distro}}, перебувають офлайн. Відкрийте їх за шляхом на диску Windows або приберіть з Orca.",
       "projectSetupState": {
         "notSetUp": "Проєкт не налаштований на вибраному хості автоматизації.",
@@ -32409,7 +32566,8 @@
       "resumeExited": "Відновлення завершилося з кодом {{exitCode}}.",
       "resumeExitedWithoutCode": "Відновлення завершилося з невідомим кодом.",
       "recipeTimedOut": "Крок «{{mode}}» рецепта не завершився за {{timeout}}, тому Orca зупинила його. Перевірте вивід рецепта або збільште timeoutSeconds в orca.yaml, якщо потрібно більше часу.",
-      "provisionInterrupted": "Orca зупинилася під час створення цієї віртуальної машини. Знищте її, щоб звільнити ресурси провайдера."
+      "provisionInterrupted": "Orca зупинилася під час створення цієї віртуальної машини. Знищте її, щоб звільнити ресурси провайдера.",
+      "recipeTrustMismatch": "Рецепт {{recipeId}} змінився в orca.yaml і потребує схвалення перед запуском."
     }
   },
   "installDirAcl": {
@@ -33368,6 +33526,9 @@
         "previous": "Попередній елемент",
         "next": "Наступний елемент",
         "showEarlier": "Показати раніші",
+        "earlierFailed": "Не вдалося показати попередні.",
+        "readFailed": "Не вдалося прочитати цей елемент.",
+        "activityFailed": "Не вдалося прочитати.",
         "place": "{{index}} / {{total}}",
         "deleted": "Цей елемент видалено.",
         "moreLinks": "Ще посилань: {{count}}",
@@ -33976,7 +34137,7 @@
       "nextAt": "наступний запуск: {{time}}",
       "deleting": "Видалення…",
       "deleteFailed": "Не вдалося видалити {{name}}",
-      "deleteDescription": "Видалити <name/> та історію запусків."
+      "deleteDescription": "Історію запусків також буде видалено."
     },
     "cloudSignIn": {
       "automationScheduledOnly": "Працює лише за розкладом: події призупинено, доки ви не ввійдете в Orca",
@@ -36569,8 +36730,9 @@
     },
     "homeAgentSwitch": {
       "title": "Перемкнути {{name}} на {{agent}}?",
+      "titleWithModel": "Перемкнути {{name}} на {{agent}} · {{model}}?",
       "action": "Перемкнути на {{agent}}",
-      "body": "Головний чат, нові чати й автоматизації використовуватимуть {{agent}}. Інші чати та гілки розмов у Slack не зміняться."
+      "body": "Головний чат, нові чати й автоматизації використовуватимуть {{agent}}. Групи теж перемкнуться. Інші чати й гілки розмови Slack не зміняться."
     },
     "followUpsChangeNotice": {
       "title": "Нове: боти читають повідомлення раніше",
@@ -36596,9 +36758,9 @@
       "rename": "Перейменувати папку",
       "icon": "Змінити піктограму",
       "add": "Додати ботів або групові чати",
+      "addTo": "Додати до «{{name}}»",
       "delete": "Видалити папку",
       "keep": "Видалити «{{name}}»? Боти й групові чати повернуться на верхній рівень. Усі розмови буде збережено.",
-      "destination": "Перемістити в",
       "moveInto": "Перемістити вибрані елементи в «{{name}}».",
       "moveCount": "Перемістити вибране в нову папку ({{count}}).",
       "explain": "Тримайте пов’язаних ботів і групові чати разом на бічній панелі.",
@@ -36607,6 +36769,7 @@
       "stale": "Не вдалося застосувати зміну. Відкрийте папку знову й спробуйте ще раз.",
       "moveSelected": "Перемістити ({{count}})",
       "moveEmpty": "Перемістити",
+      "fromFolder": "Із «{{name}}»",
       "create": "Створити папку",
       "noColor": "Без кольору",
       "missing": "Папки призначення більше не існує.",
@@ -36618,7 +36781,6 @@
       "imageError": "Не вдалося завантажити це зображення. Спробуйте інший файл.",
       "formats": "PNG, JPEG або WebP, до 10 МБ",
       "local": "Цей комп’ютер",
-      "find": "Пошук ботів і групових чатів",
       "noMore": "Інших ботів чи групових чатів немає.",
       "move": "Перемістити в папку",
       "up": "Вгору",
@@ -36655,6 +36817,15 @@
       "position": "{{name}}, {{at}} із {{count}}",
       "also": "Також закріплено:",
       "last": "Останнє нерозв’язане рішення"
+    },
+    "sendTask": {
+      "menu": "Надіслати боту…",
+      "title": "Надіслати боту в новому чаті",
+      "note": "Що він має зробити?",
+      "send": "Надіслати",
+      "moreWorkspaceActions": "Більше дій із робочим простором",
+      "notSent": "Не вдалося надіслати це боту {{bot}}. Спробуйте ще раз.",
+      "unavailable": "{{bot}} зараз не може це прийняти. Виберіть іншого бота."
     }
   },
   "plugins": {
@@ -37288,7 +37459,7 @@
     "accessRequest": "{{name}} запитує доступ",
     "accessContext": "Запит доступу · {{source}}",
     "caughtUp": "Усе переглянуто",
-    "caughtUpDetail": "Тут з’являються агенти, які чекають на вас, боти із завданнями для вас і завершена робота. Агенти, що працюють, лишаються на картках робочих просторів.",
+    "caughtUpDetail": "Сповіщення агентів з’являтимуться тут.",
     "itemNeedsYou": "Потребує вас",
     "itemNoLongerNeedsYou": "Більше не чекає на вас",
     "accessContextExpires": "Запит доступу · {{source}} · Спливає через {{left}}",
@@ -37689,6 +37860,7 @@
     }
   },
   "installedBundleReplaced": {
+    "reopen": "Щоб відкрити вікно, перезапустіть Orca. Якщо вибрати «Пізніше», Orca працюватиме далі без вікна.",
     "title": "Orca оновлено на диску",
     "message": "Orca було оновлено на цьому комп’ютері, поки вона працювала.",
     "detailWithVersions": "Тепер установлено версію {{installedVersion}}, але це вікно досі працює на {{runningVersion}}. Доки Orca не перезапуститься, деякі панелі й файли можуть не відкриватися.",
@@ -37883,6 +38055,8 @@
       "runsOnTargetHost": "Клонування виконується без взаємодії з користувачем (BatchMode=yes) на комп’ютері, де зберігатиметься репозиторій. Використовуються SSH-ключі та агент на тому комп’ютері, а не на цьому.",
       "sshPassphrase": "Ключ, захищений парольною фразою, не може запитати її там. Завантажте ключ в агент на тому комп’ютері (ssh-add) і спробуйте ще раз.",
       "untrustedHostKey": "Той комп’ютер ще не довіряє цьому ключу хоста — підключіться один раз з оболонки на ньому, щоб записати ключ у known_hosts.",
+      "destinationNotEmpty": "Папка призначення вже існує й не порожня. Клонуйте в папку з іншою назвою, видаліть наявну папку або натомість додайте наявний репозиторій.",
+      "destinationNotEmptyAtPath": "Папка призначення вже існує й не порожня: {{path}}. Клонуйте в папку з іншою назвою, видаліть наявну папку або натомість додайте наявний репозиторій.",
       "httpsSignIn": "Під час цього клонування не можна запитати вхід в обліковий запис, тому Git потрібні збережені облікові дані для цього хоста на комп’ютері, що виконує клонування (для GitHub увійдіть за допомогою gh auth login, потім виконайте gh auth setup-git). Якщо збережено кілька облікових записів, вкажіть потрібний в URL: https://<username>@<host>/<owner>/<repo>.git"
     }
   },
